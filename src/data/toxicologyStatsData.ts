@@ -1095,6 +1095,329 @@ export const BACKGROUND_LESIONS_DATA: BackgroundLesionItem[] = [
   }
 ];
 
+export const RODENT_STRAINS = [
+  'SD 大鼠',
+  'Wistar 大鼠',
+  'C57BL/6 小鼠',
+  'BALB/c 小鼠',
+] as const;
+
+export const BACKGROUND_LESION_OPTIONS = [
+  '肝脏小肉芽肿',
+  '肾小管嗜碱性变',
+  '肝细胞脂肪变性',
+  '心肌单个核细胞浸润',
+  '肺泡巨噬细胞聚集',
+  '垂体前叶局灶性囊肿',
+] as const;
+
+export type RodentStrain = (typeof RODENT_STRAINS)[number];
+export type BackgroundLesionName = (typeof BACKGROUND_LESION_OPTIONS)[number];
+
+export interface StrainLesionMetric {
+  affected: number;
+  total: number;
+  rate: number; // %
+}
+
+export interface BackgroundLesionMatrixRow {
+  id: string;
+  lesionName: BackgroundLesionName;
+  organ: string;
+  gender: '雄性' | '雌性';
+  strains: Record<RodentStrain, StrainLesionMetric>;
+}
+
+export const BACKGROUND_LESION_MATRIX: BackgroundLesionMatrixRow[] = [
+  {
+    id: 'bgm-1',
+    lesionName: '肝脏小肉芽肿',
+    organ: '肝脏',
+    gender: '雄性',
+    strains: {
+      'SD 大鼠': { affected: 17, total: 120, rate: 14.2 },
+      'Wistar 大鼠': { affected: 8, total: 120, rate: 6.7 },
+      'C57BL/6 小鼠': { affected: 14, total: 120, rate: 11.7 },
+      'BALB/c 小鼠': { affected: 9, total: 120, rate: 7.5 },
+    },
+  },
+  {
+    id: 'bgm-2',
+    lesionName: '肝脏小肉芽肿',
+    organ: '肝脏',
+    gender: '雌性',
+    strains: {
+      'SD 大鼠': { affected: 7, total: 120, rate: 5.8 },
+      'Wistar 大鼠': { affected: 4, total: 120, rate: 3.3 },
+      'C57BL/6 小鼠': { affected: 11, total: 120, rate: 9.2 },
+      'BALB/c 小鼠': { affected: 6, total: 120, rate: 5.0 },
+    },
+  },
+  {
+    id: 'bgm-3',
+    lesionName: '肾小管嗜碱性变',
+    organ: '肾脏',
+    gender: '雄性',
+    strains: {
+      'SD 大鼠': { affected: 27, total: 120, rate: 22.5 },
+      'Wistar 大鼠': { affected: 11, total: 120, rate: 9.2 },
+      'C57BL/6 小鼠': { affected: 10, total: 120, rate: 8.3 },
+      'BALB/c 小鼠': { affected: 6, total: 120, rate: 5.0 },
+    },
+  },
+  {
+    id: 'bgm-4',
+    lesionName: '肾小管嗜碱性变',
+    organ: '肾脏',
+    gender: '雌性',
+    strains: {
+      'SD 大鼠': { affected: 14, total: 120, rate: 11.7 },
+      'Wistar 大鼠': { affected: 5, total: 120, rate: 4.2 },
+      'C57BL/6 小鼠': { affected: 6, total: 120, rate: 5.0 },
+      'BALB/c 小鼠': { affected: 4, total: 120, rate: 3.3 },
+    },
+  },
+  {
+    id: 'bgm-5',
+    lesionName: '肝细胞脂肪变性',
+    organ: '肝脏',
+    gender: '雄性',
+    strains: {
+      'SD 大鼠': { affected: 13, total: 120, rate: 10.8 },
+      'Wistar 大鼠': { affected: 7, total: 120, rate: 5.8 },
+      'C57BL/6 小鼠': { affected: 15, total: 120, rate: 12.5 },
+      'BALB/c 小鼠': { affected: 6, total: 120, rate: 5.0 },
+    },
+  },
+  {
+    id: 'bgm-6',
+    lesionName: '肝细胞脂肪变性',
+    organ: '肝脏',
+    gender: '雌性',
+    strains: {
+      'SD 大鼠': { affected: 8, total: 120, rate: 6.7 },
+      'Wistar 大鼠': { affected: 4, total: 120, rate: 3.3 },
+      'C57BL/6 小鼠': { affected: 8, total: 120, rate: 6.7 },
+      'BALB/c 小鼠': { affected: 4, total: 120, rate: 3.3 },
+    },
+  },
+  {
+    id: 'bgm-7',
+    lesionName: '心肌单个核细胞浸润',
+    organ: '心肌',
+    gender: '雄性',
+    strains: {
+      'SD 大鼠': { affected: 18, total: 120, rate: 15.0 },
+      'Wistar 大鼠': { affected: 11, total: 120, rate: 9.2 },
+      'C57BL/6 小鼠': { affected: 8, total: 120, rate: 6.7 },
+      'BALB/c 小鼠': { affected: 5, total: 120, rate: 4.2 },
+    },
+  },
+  {
+    id: 'bgm-8',
+    lesionName: '心肌单个核细胞浸润',
+    organ: '心肌',
+    gender: '雌性',
+    strains: {
+      'SD 大鼠': { affected: 9, total: 120, rate: 7.5 },
+      'Wistar 大鼠': { affected: 5, total: 120, rate: 4.2 },
+      'C57BL/6 小鼠': { affected: 5, total: 120, rate: 4.2 },
+      'BALB/c 小鼠': { affected: 3, total: 120, rate: 2.5 },
+    },
+  },
+  {
+    id: 'bgm-9',
+    lesionName: '肺泡巨噬细胞聚集',
+    organ: '肺脏',
+    gender: '雄性',
+    strains: {
+      'SD 大鼠': { affected: 12, total: 120, rate: 10.0 },
+      'Wistar 大鼠': { affected: 9, total: 120, rate: 7.5 },
+      'C57BL/6 小鼠': { affected: 10, total: 120, rate: 8.3 },
+      'BALB/c 小鼠': { affected: 7, total: 120, rate: 5.8 },
+    },
+  },
+  {
+    id: 'bgm-10',
+    lesionName: '肺泡巨噬细胞聚集',
+    organ: '肺脏',
+    gender: '雌性',
+    strains: {
+      'SD 大鼠': { affected: 10, total: 120, rate: 8.3 },
+      'Wistar 大鼠': { affected: 7, total: 120, rate: 5.8 },
+      'C57BL/6 小鼠': { affected: 9, total: 120, rate: 7.5 },
+      'BALB/c 小鼠': { affected: 5, total: 120, rate: 4.2 },
+    },
+  },
+  {
+    id: 'bgm-11',
+    lesionName: '垂体前叶局灶性囊肿',
+    organ: '脑/垂体',
+    gender: '雄性',
+    strains: {
+      'SD 大鼠': { affected: 11, total: 120, rate: 9.2 },
+      'Wistar 大鼠': { affected: 6, total: 120, rate: 5.0 },
+      'C57BL/6 小鼠': { affected: 7, total: 120, rate: 5.8 },
+      'BALB/c 小鼠': { affected: 7, total: 120, rate: 5.8 },
+    },
+  },
+  {
+    id: 'bgm-12',
+    lesionName: '垂体前叶局灶性囊肿',
+    organ: '脑/垂体',
+    gender: '雌性',
+    strains: {
+      'SD 大鼠': { affected: 15, total: 120, rate: 12.5 },
+      'Wistar 大鼠': { affected: 9, total: 120, rate: 7.5 },
+      'C57BL/6 小鼠': { affected: 11, total: 120, rate: 9.2 },
+      'BALB/c 小鼠': { affected: 12, total: 120, rate: 10.0 },
+    },
+  },
+];
+
+export const STUDY_NAMES = ['E01', 'E02', 'E03'] as const;
+export const STUDY_DOSE_GROUPS = ['低剂量组', '中剂量组', '高剂量组'] as const;
+
+export type StudyName = (typeof STUDY_NAMES)[number];
+export type StudyDoseGroup = (typeof STUDY_DOSE_GROUPS)[number];
+
+export interface StudyDoseLesionItem {
+  id: string;
+  studyName: StudyName;
+  doseGroup: StudyDoseGroup;
+  totalAnimals: number;
+  lesionCounts: Record<BackgroundLesionName, number>;
+}
+
+export const STUDY_LESION_INCIDENCE_DATA: StudyDoseLesionItem[] = [
+  {
+    id: 'sli-e01-low',
+    studyName: 'E01',
+    doseGroup: '低剂量组',
+    totalAnimals: 40,
+    lesionCounts: {
+      '肝脏小肉芽肿': 2,
+      '肾小管嗜碱性变': 2,
+      '肝细胞脂肪变性': 1,
+      '心肌单个核细胞浸润': 1,
+      '肺泡巨噬细胞聚集': 1,
+      '垂体前叶局灶性囊肿': 1,
+    },
+  },
+  {
+    id: 'sli-e01-mid',
+    studyName: 'E01',
+    doseGroup: '中剂量组',
+    totalAnimals: 40,
+    lesionCounts: {
+      '肝脏小肉芽肿': 4,
+      '肾小管嗜碱性变': 3,
+      '肝细胞脂肪变性': 2,
+      '心肌单个核细胞浸润': 2,
+      '肺泡巨噬细胞聚集': 1,
+      '垂体前叶局灶性囊肿': 1,
+    },
+  },
+  {
+    id: 'sli-e01-high',
+    studyName: 'E01',
+    doseGroup: '高剂量组',
+    totalAnimals: 40,
+    lesionCounts: {
+      '肝脏小肉芽肿': 6,
+      '肾小管嗜碱性变': 5,
+      '肝细胞脂肪变性': 4,
+      '心肌单个核细胞浸润': 3,
+      '肺泡巨噬细胞聚集': 2,
+      '垂体前叶局灶性囊肿': 1,
+    },
+  },
+  {
+    id: 'sli-e02-low',
+    studyName: 'E02',
+    doseGroup: '低剂量组',
+    totalAnimals: 40,
+    lesionCounts: {
+      '肝脏小肉芽肿': 1,
+      '肾小管嗜碱性变': 2,
+      '肝细胞脂肪变性': 2,
+      '心肌单个核细胞浸润': 1,
+      '肺泡巨噬细胞聚集': 1,
+      '垂体前叶局灶性囊肿': 0,
+    },
+  },
+  {
+    id: 'sli-e02-mid',
+    studyName: 'E02',
+    doseGroup: '中剂量组',
+    totalAnimals: 40,
+    lesionCounts: {
+      '肝脏小肉芽肿': 3,
+      '肾小管嗜碱性变': 3,
+      '肝细胞脂肪变性': 4,
+      '心肌单个核细胞浸润': 2,
+      '肺泡巨噬细胞聚集': 2,
+      '垂体前叶局灶性囊肿': 1,
+    },
+  },
+  {
+    id: 'sli-e02-high',
+    studyName: 'E02',
+    doseGroup: '高剂量组',
+    totalAnimals: 40,
+    lesionCounts: {
+      '肝脏小肉芽肿': 5,
+      '肾小管嗜碱性变': 4,
+      '肝细胞脂肪变性': 6,
+      '心肌单个核细胞浸润': 3,
+      '肺泡巨噬细胞聚集': 3,
+      '垂体前叶局灶性囊肿': 2,
+    },
+  },
+  {
+    id: 'sli-e03-low',
+    studyName: 'E03',
+    doseGroup: '低剂量组',
+    totalAnimals: 40,
+    lesionCounts: {
+      '肝脏小肉芽肿': 1,
+      '肾小管嗜碱性变': 1,
+      '肝细胞脂肪变性': 1,
+      '心肌单个核细胞浸润': 2,
+      '肺泡巨噬细胞聚集': 1,
+      '垂体前叶局灶性囊肿': 1,
+    },
+  },
+  {
+    id: 'sli-e03-mid',
+    studyName: 'E03',
+    doseGroup: '中剂量组',
+    totalAnimals: 40,
+    lesionCounts: {
+      '肝脏小肉芽肿': 2,
+      '肾小管嗜碱性变': 2,
+      '肝细胞脂肪变性': 2,
+      '心肌单个核细胞浸润': 3,
+      '肺泡巨噬细胞聚集': 2,
+      '垂体前叶局灶性囊肿': 1,
+    },
+  },
+  {
+    id: 'sli-e03-high',
+    studyName: 'E03',
+    doseGroup: '高剂量组',
+    totalAnimals: 40,
+    lesionCounts: {
+      '肝脏小肉芽肿': 4,
+      '肾小管嗜碱性变': 3,
+      '肝细胞脂肪变性': 3,
+      '心肌单个核细胞浸润': 4,
+      '肺泡巨噬细胞聚集': 3,
+      '垂体前叶局灶性囊肿': 2,
+    },
+  },
+];
+
 // 4. 不同品系动物病变统计 (Cross-Strain Comparison Data)
 export interface StrainComparisonItem {
   id: string;

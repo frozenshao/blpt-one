@@ -21,7 +21,7 @@ import { PathologySample } from '../types/pathology';
 import { RESEARCH_PROJECTS } from '../data/toxicologyStatsData';
 import { BackgroundLesionsSection } from './stats/BackgroundLesionsSection';
 import { ProjectLesionsSection } from './stats/ProjectLesionsSection';
-import { CrossStrainSection } from './stats/CrossStrainSection';
+import { StudyLesionIncidenceSection } from './stats/StudyLesionIncidenceSection';
 
 interface StatsDashboardProps {
   samples: PathologySample[];
@@ -371,17 +371,17 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
           </div>
         </div>
 
-        {/* 背景性病变统计模块 */}
+        {/* 背景性病变的统计模块 */}
         <BackgroundLesionsSection projectId={selectedProjectId} timeRange={timeFilter} />
 
-        {/* “项目筛选”选中具体项目时显示“病变对照统计”模块 */}
+        {/* “研究类型”选中具体项目时显示“病变对照统计”模块 */}
         {selectedProjectId !== 'all' && (
           <ProjectLesionsSection projectId={selectedProjectId} />
         )}
 
-        {/* “项目筛选”选中“全部”时显示“不同动物种属背景性病变对比统计”模块 */}
+        {/* “研究类型”选中“全部”时显示“研究的病变发生率”模块 */}
         {selectedProjectId === 'all' && (
-          <CrossStrainSection timeRange={timeFilter} />
+          <StudyLesionIncidenceSection timeRange={timeFilter} />
         )}
       </div>
     </div>
