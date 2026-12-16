@@ -18,10 +18,8 @@ import {
 import {
   BACKGROUND_LESION_OPTIONS,
   BackgroundLesionName,
-  STUDY_DOSE_GROUPS,
   STUDY_LESION_INCIDENCE_DATA,
   STUDY_NAMES,
-  StudyDoseGroup,
   StudyName
 } from '../../data/toxicologyStatsData';
 
@@ -29,10 +27,32 @@ interface StudyLesionIncidenceSectionProps {
   timeRange?: 'all' | '1year' | '3years' | '5years' | 'custom';
 }
 
-const DOSE_BAR_COLORS: Record<StudyDoseGroup, string> = {
+const GROUP_COLOR_MAP: Record<string, string> = {
   '低剂量组': '#38bdf8',
-  '中剂量组': '#2563eb',
   '高剂量组': '#1e3a8a',
+  '溶媒对照组': '#10b981',
+  'LNP组': '#7c3aed',
+  '中剂量组': '#2563eb',
+};
+
+const FALLBACK_COLORS = ['#2563eb', '#0ea5e9', '#7c3aed', '#10b981', '#f59e0b', '#f43f5e'];
+
+const getGroupColor = (group: string, index: number) => {
+  return GROUP_COLOR_MAP[group] || FALLBACK_COLORS[index % FALLBACK_COLORS.length];
+};
+
+const PRIORITY_EXPERIMENT_GROUPS = ['低剂量组', '中剂量组', '高剂量组'];
+
+const sortExperimentGroups = (groups: string[]) => {
+  const unique = Array.from(new Set(groups));
+  return unique.sort((a, b) => {
+    const idxA = PRIORITY_EXPERIMENT_GROUPS.indexOf(a);
+    const idxB = PRIORITY_EXPERIMENT_GROUPS.indexOf(b);
+    if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+    if (idxA !== -1) return -1;
+    if (idxB !== -1) return 1;
+    return a.localeCompare(b, 'zh-CN');
+  });
 };
 
 interface LesionBreakdownItem {
@@ -42,7 +62,7 @@ interface LesionBreakdownItem {
   rate: number;
 }
 
-interface DoseChartSummary {
+interface GroupChartSummary {
   rate: number;
   affected: number;
   total: number;
@@ -52,19 +72,40 @@ interface DoseChartSummary {
 export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionProps> = ({
   timeRange = 'all'
 }) => {
+  // 排序：低剂量组、中剂量组、高剂量组、其他实际的全部组别去重a-z显示
+  const allExperimentGroups = useMemo(() => {
+    return sortExperimentGroups(
+      STUDY_LESION_INCIDENCE_DATA.map(item => item.experimentGroup)
+    );
+  }, []);
+
   const [selectedStudies, setSelectedStudies] = useState<StudyName[]>([...STUDY_NAMES]);
   const [isStudyDropdownOpen, setIsStudyDropdownOpen] = useState<boolean>(false);
-  const [selectedLesions, setSelectedLesions] = useState<BackgroundLesionName[]>([...BACKGROUND_LESION_OPTIONS]);
+
+  const [selectedGroups, setSelectedGroups] = useState<string[]>(() => {
+    return sortExperimentGroups(
+      STUDY_LESION_INCIDENCE_DATA.map(item => item.experimentGroup)
+    );
+  });
+  const [isGroupDropdownOpen, setIsGroupDropdownOpen] = useState<boolean>(false);
+
+  const [selectedLesions, setSelectedLesions] = useState<BackgroundLesionName[]>([
+    ...BACKGROUND_LESION_OPTIONS
+  ]);
   const [isLesionDropdownOpen, setIsLesionDropdownOpen] = useState<boolean>(false);
-  const [hoveredDoseGroup, setHoveredDoseGroup] = useState<StudyDoseGroup | null>(null);
+  const [hoveredGroup, setHoveredGroup] = useState<string | null>(null);
 
   const studyDropdownRef = useRef<HTMLDivElement | null>(null);
+  const groupDropdownRef = useRef<HTMLDivElement | null>(null);
   const lesionDropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (studyDropdownRef.current && !studyDropdownRef.current.contains(e.target as Node)) {
         setIsStudyDropdownOpen(false);
+      }
+      if (groupDropdownRef.current && !groupDropdownRef.current.contains(e.target as Node)) {
+        setIsGroupDropdownOpen(false);
       }
       if (lesionDropdownRef.current && !lesionDropdownRef.current.contains(e.target as Node)) {
         setIsLesionDropdownOpen(false);
@@ -75,6 +116,7 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
   }, []);
 
   const isAllStudiesSelected = selectedStudies.length === STUDY_NAMES.length;
+  const isAllGroupsSelected = selectedGroups.length === allExperimentGroups.length;
   const isAllLesionsSelected = selectedLesions.length === BACKGROUND_LESION_OPTIONS.length;
 
   const handleToggleStudy = (study: StudyName | '全部') => {
@@ -86,6 +128,20 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
       setSelectedStudies(selectedStudies.filter(s => s !== study));
     } else {
       setSelectedStudies(STUDY_NAMES.filter(s => s === study || selectedStudies.includes(s)));
+    }
+  };
+
+  const handleToggleGroup = (group: string | '全部') => {
+    if (group === '全部') {
+      setSelectedGroups(isAllGroupsSelected ? [] : [...allExperimentGroups]);
+      return;
+    }
+    if (selectedGroups.includes(group)) {
+      setSelectedGroups(selectedGroups.filter(g => g !== group));
+    } else {
+      setSelectedGroups(
+        allExperimentGroups.filter(g => g === group || selectedGroups.includes(g))
+      );
     }
   };
 
@@ -109,6 +165,13 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
     if (selectedStudies.length === 1) return selectedStudies[0];
     return selectedStudies.join('、');
   }, [isAllStudiesSelected, selectedStudies]);
+
+  const groupBadgeText = useMemo(() => {
+    if (isAllGroupsSelected) return '全部';
+    if (selectedGroups.length === 0) return '请选择';
+    if (selectedGroups.length === 1) return selectedGroups[0];
+    return `已选 ${selectedGroups.length} 项`;
+  }, [isAllGroupsSelected, selectedGroups]);
 
   const lesionBadgeText = useMemo(() => {
     if (isAllLesionsSelected) return '全部';
@@ -143,21 +206,48 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
     });
   }, [timeRange]);
 
+  // 当前数据中涉及的全部组别：低剂量组、中剂量组、高剂量组、其他组别去重a-z显示
+  const activeGroups = useMemo(() => {
+    if (
+      selectedStudies.length === 0 ||
+      selectedGroups.length === 0 ||
+      selectedLesions.length === 0
+    ) {
+      return [];
+    }
+    const matching = currentDataset.filter(
+      item =>
+        selectedStudies.includes(item.studyName) &&
+        selectedGroups.includes(item.experimentGroup)
+    );
+    return sortExperimentGroups(matching.map(item => item.experimentGroup));
+  }, [currentDataset, selectedStudies, selectedGroups, selectedLesions]);
+
   const chartData = useMemo(() => {
-    if (selectedStudies.length === 0 || selectedLesions.length === 0) return [];
+    if (
+      selectedStudies.length === 0 ||
+      selectedGroups.length === 0 ||
+      selectedLesions.length === 0 ||
+      activeGroups.length === 0
+    ) {
+      return [];
+    }
+
     return selectedStudies.map(studyName => {
       const row: Record<string, any> = {
         studyName,
-        detailsByGroup: {} as Record<StudyDoseGroup, DoseChartSummary>,
+        detailsByGroup: {} as Record<string, GroupChartSummary>,
       };
 
-      STUDY_DOSE_GROUPS.forEach(group => {
+      activeGroups.forEach(group => {
         const record = currentDataset.find(
-          d => d.studyName === studyName && d.doseGroup === group
+          d => d.studyName === studyName && d.experimentGroup === group
         );
-        const total = record?.totalAnimals || 40;
+        if (!record) return;
+
+        const total = record.totalAnimals || 40;
         const breakdown: LesionBreakdownItem[] = selectedLesions.map(lesionName => {
-          const affected = record ? record.lesionCounts[lesionName] : 0;
+          const affected = record.lesionCounts[lesionName] ?? 0;
           return {
             lesionName,
             affected,
@@ -179,63 +269,87 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
 
       return row;
     });
-  }, [currentDataset, selectedStudies, selectedLesions]);
+  }, [currentDataset, selectedStudies, selectedGroups, selectedLesions, activeGroups]);
 
-  // Flattened table rows matching chart content (试验名称 × 剂量组)
+  // Flattened table rows matching actual records in current data
   const tableRows = useMemo(() => {
-    if (selectedStudies.length === 0 || selectedLesions.length === 0) return [];
+    if (chartData.length === 0) return [];
     const rows: Array<{
       id: string;
       studyName: StudyName;
-      doseGroup: StudyDoseGroup;
-      summary: DoseChartSummary;
+      experimentGroup: string;
+      summary: GroupChartSummary;
     }> = [];
 
     chartData.forEach(item => {
-      STUDY_DOSE_GROUPS.forEach(group => {
+      activeGroups.forEach(group => {
+        const summary = item.detailsByGroup[group];
+        if (!summary) return;
         rows.push({
           id: `${item.studyName}-${group}`,
           studyName: item.studyName,
-          doseGroup: group,
-          summary: item.detailsByGroup[group],
+          experimentGroup: group,
+          summary,
         });
       });
     });
 
     return rows;
-  }, [chartData, selectedStudies, selectedLesions]);
+  }, [chartData, activeGroups]);
+
+  const renderCustomLegend = () => {
+    if (activeGroups.length === 0) return null;
+    return (
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-2 text-[11px] text-[#102a48]">
+        {activeGroups.map((group, idx) => (
+          <div key={group} className="flex items-center gap-1.5">
+            <span
+              className="w-2.5 h-2.5 rounded-xs inline-block shrink-0"
+              style={{ backgroundColor: getGroupColor(group, idx) }}
+            />
+            <span className="font-medium">{group}</span>
+          </div>
+        ))}
+      </div>
+    );
+  };
 
   const renderCustomTooltip = ({ active, payload, label }: any) => {
     if (!active || !payload || payload.length === 0) return null;
     const rowData = payload[0]?.payload;
     if (!rowData) return null;
 
-    const groupsToShow: StudyDoseGroup[] = hoveredDoseGroup
-      ? [hoveredDoseGroup]
-      : [...STUDY_DOSE_GROUPS];
+    const availableInStudy = activeGroups.filter(g => Boolean(rowData.detailsByGroup?.[g]));
+    const groupsToShow =
+      hoveredGroup && availableInStudy.includes(hoveredGroup)
+        ? [hoveredGroup]
+        : availableInStudy;
+
+    if (groupsToShow.length === 0) return null;
 
     return (
-      <div className="bg-white border border-[#bcd7ee] rounded-xl shadow-lg p-3 text-xs text-[#102a48] min-w-[230px] max-w-[300px] space-y-2.5">
+      <div className="bg-white border border-[#bcd7ee] rounded-xl shadow-2xl p-3 text-xs text-[#102a48] min-w-[235px] max-w-[310px] space-y-2.5">
         <div className="font-bold text-[#102a48] border-b border-slate-100 pb-1.5 flex items-center justify-between">
           <span>试验名称：{label}</span>
-          {hoveredDoseGroup && (
+          {hoveredGroup && availableInStudy.includes(hoveredGroup) && (
             <span className="text-[11px] font-semibold text-[#18446b]">
-              {hoveredDoseGroup}
+              {hoveredGroup}
             </span>
           )}
         </div>
 
         <div className="space-y-2">
           {groupsToShow.map(group => {
-            const summary: DoseChartSummary | undefined = rowData.detailsByGroup?.[group];
+            const summary: GroupChartSummary | undefined = rowData.detailsByGroup?.[group];
             if (!summary) return null;
+            const colorIdx = activeGroups.indexOf(group);
             return (
               <div key={group} className="space-y-1">
                 <div className="flex items-center justify-between font-semibold">
                   <span className="flex items-center gap-1.5">
                     <span
                       className="w-2.5 h-2.5 rounded-xs inline-block"
-                      style={{ backgroundColor: DOSE_BAR_COLORS[group] }}
+                      style={{ backgroundColor: getGroupColor(group, Math.max(0, colorIdx)) }}
                     />
                     <span>{group}</span>
                   </span>
@@ -267,7 +381,11 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
   return (
     <div className="bg-white border border-[#a4c3de]/80 rounded-2xl p-5 sm:p-6 shadow-xs space-y-6">
       {/* Header & Filters */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#bcd7ee]/60">
+      <div
+        className={`relative ${
+          isStudyDropdownOpen || isGroupDropdownOpen || isLesionDropdownOpen ? 'z-40' : 'z-20'
+        } flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#bcd7ee]/60`}
+      >
         <div className="flex items-center gap-2">
           <span className="p-1.5 rounded-lg bg-[#0e3b66]/10 text-[#0e3b66] border border-[#a4c3de]">
             <FlaskConical className="w-5 h-5" />
@@ -298,14 +416,7 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
             </div>
 
             {isStudyDropdownOpen && (
-              <div className="absolute z-20 top-full mt-1.5 left-0 w-52 bg-white border border-[#bcd7ee] rounded-xl shadow-lg p-2.5 space-y-2">
-                <div className="text-[11px] font-medium text-slate-500 flex items-center justify-between pb-1 border-b border-slate-100">
-                  <span>选择试验名称</span>
-                  <span className="text-[#18446b] font-bold">
-                    {isAllStudiesSelected ? '全选' : `${selectedStudies.length}/${STUDY_NAMES.length}`}
-                  </span>
-                </div>
-
+              <div className="absolute z-50 top-full mt-1.5 left-0 w-52 bg-white border border-[#bcd7ee] rounded-xl shadow-lg p-2.5 space-y-2">
                 <div className="space-y-1">
                   <div
                     role="button"
@@ -377,7 +488,98 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
             )}
           </div>
 
-          {/* 筛选条件2：背景性病变 (展示内容与逻辑与“背景性病变的统计”一致) */}
+          {/* 筛选条件2：实验组别 (全部、实际的全部组别去重a-z显示，默认选中全部、支持多选) */}
+          <div className="relative" ref={groupDropdownRef}>
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={() => setIsGroupDropdownOpen(!isGroupDropdownOpen)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') setIsGroupDropdownOpen(!isGroupDropdownOpen);
+              }}
+              className="flex items-center gap-1.5 bg-[#f0f6fc] border border-[#bcd7ee] px-3 py-1.5 rounded-lg text-xs text-[#102a48] cursor-pointer hover:border-[#a4c3de] transition-colors"
+            >
+              <span className="font-medium text-[#102a48]/70">实验组别:</span>
+              <span className="font-semibold text-[#18446b] bg-white px-2 py-0.5 rounded border border-[#bcd7ee]">
+                {groupBadgeText}
+              </span>
+              <ChevronDown className="w-3.5 h-3.5 text-[#18446b]/60" />
+            </div>
+
+            {isGroupDropdownOpen && (
+              <div className="absolute z-50 top-full mt-1.5 left-0 w-56 bg-white border border-[#bcd7ee] rounded-xl shadow-lg p-2.5 space-y-2">
+                <div className="max-h-56 overflow-y-auto space-y-1">
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => handleToggleGroup('全部')}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') handleToggleGroup('全部');
+                    }}
+                    className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs cursor-pointer transition-colors ${
+                      isAllGroupsSelected
+                        ? 'bg-[#f0f6fc] text-[#18446b] font-semibold'
+                        : 'text-slate-700 hover:bg-[#f8fafc]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={isAllGroupsSelected}
+                        readOnly
+                        className="rounded text-[#0e3b66] focus:ring-[#0e3b66] pointer-events-none"
+                      />
+                      <span>全部</span>
+                    </div>
+                    {isAllGroupsSelected && <Check className="w-3.5 h-3.5 text-[#0e3b66]" />}
+                  </div>
+
+                  {allExperimentGroups.map(group => {
+                    const isChecked = selectedGroups.includes(group);
+                    return (
+                      <div
+                        key={group}
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => handleToggleGroup(group)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') handleToggleGroup(group);
+                        }}
+                        className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs cursor-pointer transition-colors ${
+                          isChecked
+                            ? 'bg-[#f0f6fc] text-[#18446b] font-semibold'
+                            : 'text-slate-700 hover:bg-[#f8fafc]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            readOnly
+                            className="rounded text-[#0e3b66] focus:ring-[#0e3b66] pointer-events-none"
+                          />
+                          <span>{group}</span>
+                        </div>
+                        {isChecked && <Check className="w-3.5 h-3.5 text-[#0e3b66]" />}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="pt-1.5 border-t border-slate-100 flex items-center justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setIsGroupDropdownOpen(false)}
+                    className="px-3 py-1 bg-[#0e3b66] text-white rounded text-xs font-medium hover:bg-[#12385c] cursor-pointer"
+                  >
+                    完成
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* 筛选条件3：病变 */}
           <div className="relative" ref={lesionDropdownRef}>
             <div
               role="button"
@@ -388,7 +590,7 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
               }}
               className="flex items-center gap-1.5 bg-[#f0f6fc] border border-[#bcd7ee] px-3 py-1.5 rounded-lg text-xs text-[#102a48] cursor-pointer hover:border-[#a4c3de] transition-colors"
             >
-              <span className="font-medium text-[#102a48]/70">背景性病变:</span>
+              <span className="font-medium text-[#102a48]/70">病变:</span>
               <span className="font-semibold text-[#18446b] bg-white px-2 py-0.5 rounded border border-[#bcd7ee]">
                 {lesionBadgeText}
               </span>
@@ -396,13 +598,7 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
             </div>
 
             {isLesionDropdownOpen && (
-              <div className="absolute z-20 top-full mt-1.5 right-0 w-64 bg-white border border-[#bcd7ee] rounded-xl shadow-lg p-2.5 space-y-2">
-                <div className="text-[11px] font-medium text-slate-500 flex items-center justify-between pb-1 border-b border-slate-100">
-                  <span>多选背景性病变</span>
-                  <span className="text-[#18446b] font-bold">
-                    {isAllLesionsSelected ? '全部' : `${selectedLesions.length}/${BACKGROUND_LESION_OPTIONS.length}`}
-                  </span>
-                </div>
+              <div className="absolute z-50 top-full mt-1.5 right-0 w-64 bg-white border border-[#bcd7ee] rounded-xl shadow-lg p-2.5 space-y-2">
                 <div className="max-h-56 overflow-y-auto space-y-1">
                   <div
                     role="button"
@@ -475,8 +671,8 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
         </div>
       </div>
 
-      {/* 1) 图表部分 */}
-      <div className="w-full bg-[#f8fafc] border border-[#bcd7ee]/60 p-4 rounded-xl">
+      {/* 1) 图表部分：relative z-30 确保 Tooltip 浮于下方表格与页面其他内容之上 */}
+      <div className="relative z-30 w-full bg-[#f8fafc] border border-[#bcd7ee]/60 p-4 rounded-xl">
         <div className="flex items-center justify-between mb-3">
           <h4 className="text-xs font-bold text-[#102a48] flex items-center gap-1.5">
             <TrendingUp className="w-4 h-4 text-[#0e3b66]" />
@@ -486,7 +682,7 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
 
         {chartData.length === 0 ? (
           <div className="h-64 flex items-center justify-center text-xs text-slate-400">
-            请至少选择一个试验名称和一项背景性病变
+            请至少选择一个试验名称、一个实验组别和一项病变
           </div>
         ) : (
           <div className="h-64">
@@ -494,17 +690,21 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
               <BarChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 10 }}>
                 <XAxis dataKey="studyName" stroke="#64748b" fontSize={12} />
                 <YAxis stroke="#64748b" fontSize={11} unit="%" />
-                <Tooltip content={renderCustomTooltip} />
-                <Legend wrapperStyle={{ fontSize: '11px', paddingTop: 10 }} />
-                {STUDY_DOSE_GROUPS.map(group => (
+                <Tooltip
+                  content={renderCustomTooltip}
+                  wrapperStyle={{ zIndex: 9999, pointerEvents: 'none' }}
+                  allowEscapeViewBox={{ x: true, y: true }}
+                />
+                <Legend content={renderCustomLegend} />
+                {activeGroups.map((group, idx) => (
                   <Bar
                     key={group}
                     dataKey={group}
                     name={group}
-                    fill={DOSE_BAR_COLORS[group]}
+                    fill={getGroupColor(group, idx)}
                     radius={[4, 4, 0, 0]}
-                    onMouseEnter={() => setHoveredDoseGroup(group)}
-                    onMouseLeave={() => setHoveredDoseGroup(null)}
+                    onMouseEnter={() => setHoveredGroup(group)}
+                    onMouseLeave={() => setHoveredGroup(null)}
                   />
                 ))}
               </BarChart>
@@ -514,7 +714,7 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
       </div>
 
       {/* 2) 表格部分：将图表中展示的内容以表格形式平铺展示 */}
-      <div className="space-y-2">
+      <div className="relative z-0 space-y-2">
         <div className="py-1 flex items-center justify-between">
           <span className="text-xs font-medium text-black">
             共{tableRows.length}条
@@ -526,7 +726,7 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
             <thead className="bg-[#f0f6fc] text-[#102a48] font-bold border-b border-[#bcd7ee] sticky top-0 z-10 shadow-2xs">
               <tr>
                 <th className="py-2.5 px-3 font-bold text-[#102a48] whitespace-nowrap">试验名称</th>
-                <th className="py-2.5 px-3 font-bold text-[#102a48] whitespace-nowrap">剂量组</th>
+                <th className="py-2.5 px-3 font-bold text-[#102a48] whitespace-nowrap">实验组别</th>
                 <th className="py-2.5 px-3 font-bold text-[#102a48] whitespace-nowrap">病变率</th>
                 {selectedLesions.map(lesion => (
                   <th key={lesion} className="py-2.5 px-3 font-bold text-[#102a48] whitespace-nowrap">
@@ -552,7 +752,7 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
                       {row.studyName}
                     </td>
                     <td className="py-2.5 px-3 text-black font-normal whitespace-nowrap">
-                      {row.doseGroup}
+                      {row.experimentGroup}
                     </td>
                     <td className="py-2.5 px-3 text-black font-normal whitespace-nowrap">
                       {row.summary.rate}% ({row.summary.affected}/{row.summary.total})

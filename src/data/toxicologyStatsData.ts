@@ -1276,24 +1276,37 @@ export const BACKGROUND_LESION_MATRIX: BackgroundLesionMatrixRow[] = [
 ];
 
 export const STUDY_NAMES = ['E01', 'E02', 'E03'] as const;
-export const STUDY_DOSE_GROUPS = ['低剂量组', '中剂量组', '高剂量组'] as const;
 
 export type StudyName = (typeof STUDY_NAMES)[number];
-export type StudyDoseGroup = (typeof STUDY_DOSE_GROUPS)[number];
 
 export interface StudyDoseLesionItem {
   id: string;
   studyName: StudyName;
-  doseGroup: StudyDoseGroup;
+  experimentGroup: string;
   totalAnimals: number;
   lesionCounts: Record<BackgroundLesionName, number>;
 }
 
 export const STUDY_LESION_INCIDENCE_DATA: StudyDoseLesionItem[] = [
+  // E01: 溶媒对照组, 低剂量组, 中剂量组, 高剂量组
+  {
+    id: 'sli-e01-veh',
+    studyName: 'E01',
+    experimentGroup: '溶媒对照组',
+    totalAnimals: 40,
+    lesionCounts: {
+      '肝脏小肉芽肿': 1,
+      '肾小管嗜碱性变': 1,
+      '肝细胞脂肪变性': 0,
+      '心肌单个核细胞浸润': 1,
+      '肺泡巨噬细胞聚集': 0,
+      '垂体前叶局灶性囊肿': 0,
+    },
+  },
   {
     id: 'sli-e01-low',
     studyName: 'E01',
-    doseGroup: '低剂量组',
+    experimentGroup: '低剂量组',
     totalAnimals: 40,
     lesionCounts: {
       '肝脏小肉芽肿': 2,
@@ -1307,21 +1320,21 @@ export const STUDY_LESION_INCIDENCE_DATA: StudyDoseLesionItem[] = [
   {
     id: 'sli-e01-mid',
     studyName: 'E01',
-    doseGroup: '中剂量组',
+    experimentGroup: '中剂量组',
     totalAnimals: 40,
     lesionCounts: {
       '肝脏小肉芽肿': 4,
       '肾小管嗜碱性变': 3,
-      '肝细胞脂肪变性': 2,
+      '肝细胞脂肪变性': 3,
       '心肌单个核细胞浸润': 2,
-      '肺泡巨噬细胞聚集': 1,
+      '肺泡巨噬细胞聚集': 2,
       '垂体前叶局灶性囊肿': 1,
     },
   },
   {
     id: 'sli-e01-high',
     studyName: 'E01',
-    doseGroup: '高剂量组',
+    experimentGroup: '高剂量组',
     totalAnimals: 40,
     lesionCounts: {
       '肝脏小肉芽肿': 6,
@@ -1332,24 +1345,40 @@ export const STUDY_LESION_INCIDENCE_DATA: StudyDoseLesionItem[] = [
       '垂体前叶局灶性囊肿': 1,
     },
   },
+
+  // E02: 溶媒对照组, LNP组, 中剂量组, 高剂量组
   {
-    id: 'sli-e02-low',
+    id: 'sli-e02-veh',
     studyName: 'E02',
-    doseGroup: '低剂量组',
+    experimentGroup: '溶媒对照组',
     totalAnimals: 40,
     lesionCounts: {
       '肝脏小肉芽肿': 1,
-      '肾小管嗜碱性变': 2,
-      '肝细胞脂肪变性': 2,
-      '心肌单个核细胞浸润': 1,
+      '肾小管嗜碱性变': 0,
+      '肝细胞脂肪变性': 1,
+      '心肌单个核细胞浸润': 0,
       '肺泡巨噬细胞聚集': 1,
       '垂体前叶局灶性囊肿': 0,
     },
   },
   {
+    id: 'sli-e02-lnp',
+    studyName: 'E02',
+    experimentGroup: 'LNP组',
+    totalAnimals: 40,
+    lesionCounts: {
+      '肝脏小肉芽肿': 2,
+      '肾小管嗜碱性变': 2,
+      '肝细胞脂肪变性': 3,
+      '心肌单个核细胞浸润': 1,
+      '肺泡巨噬细胞聚集': 2,
+      '垂体前叶局灶性囊肿': 1,
+    },
+  },
+  {
     id: 'sli-e02-mid',
     studyName: 'E02',
-    doseGroup: '中剂量组',
+    experimentGroup: '中剂量组',
     totalAnimals: 40,
     lesionCounts: {
       '肝脏小肉芽肿': 3,
@@ -1363,7 +1392,7 @@ export const STUDY_LESION_INCIDENCE_DATA: StudyDoseLesionItem[] = [
   {
     id: 'sli-e02-high',
     studyName: 'E02',
-    doseGroup: '高剂量组',
+    experimentGroup: '高剂量组',
     totalAnimals: 40,
     lesionCounts: {
       '肝脏小肉芽肿': 5,
@@ -1374,28 +1403,58 @@ export const STUDY_LESION_INCIDENCE_DATA: StudyDoseLesionItem[] = [
       '垂体前叶局灶性囊肿': 2,
     },
   },
+
+  // E03: 溶媒对照组, LNP组, 低剂量组, 中剂量组, 高剂量组
   {
-    id: 'sli-e03-low',
+    id: 'sli-e03-veh',
     studyName: 'E03',
-    doseGroup: '低剂量组',
+    experimentGroup: '溶媒对照组',
     totalAnimals: 40,
     lesionCounts: {
       '肝脏小肉芽肿': 1,
       '肾小管嗜碱性变': 1,
-      '肝细胞脂肪变性': 1,
+      '肝细胞脂肪变性': 0,
+      '心肌单个核细胞浸润': 1,
+      '肺泡巨噬细胞聚集': 1,
+      '垂体前叶局灶性囊肿': 0,
+    },
+  },
+  {
+    id: 'sli-e03-lnp',
+    studyName: 'E03',
+    experimentGroup: 'LNP组',
+    totalAnimals: 40,
+    lesionCounts: {
+      '肝脏小肉芽肿': 2,
+      '肾小管嗜碱性变': 1,
+      '肝细胞脂肪变性': 2,
       '心肌单个核细胞浸润': 2,
       '肺泡巨噬细胞聚集': 1,
       '垂体前叶局灶性囊肿': 1,
     },
   },
   {
-    id: 'sli-e03-mid',
+    id: 'sli-e03-low',
     studyName: 'E03',
-    doseGroup: '中剂量组',
+    experimentGroup: '低剂量组',
     totalAnimals: 40,
     lesionCounts: {
       '肝脏小肉芽肿': 2,
       '肾小管嗜碱性变': 2,
+      '肝细胞脂肪变性': 1,
+      '心肌单个核细胞浸润': 2,
+      '肺泡巨噬细胞聚集': 2,
+      '垂体前叶局灶性囊肿': 1,
+    },
+  },
+  {
+    id: 'sli-e03-mid',
+    studyName: 'E03',
+    experimentGroup: '中剂量组',
+    totalAnimals: 40,
+    lesionCounts: {
+      '肝脏小肉芽肿': 3,
+      '肾小管嗜碱性变': 3,
       '肝细胞脂肪变性': 2,
       '心肌单个核细胞浸润': 3,
       '肺泡巨噬细胞聚集': 2,
@@ -1405,7 +1464,7 @@ export const STUDY_LESION_INCIDENCE_DATA: StudyDoseLesionItem[] = [
   {
     id: 'sli-e03-high',
     studyName: 'E03',
-    doseGroup: '高剂量组',
+    experimentGroup: '高剂量组',
     totalAnimals: 40,
     lesionCounts: {
       '肝脏小肉芽肿': 4,

@@ -182,7 +182,11 @@ export const BackgroundLesionsSection: React.FC<BackgroundLesionsSectionProps> =
   return (
     <div className="bg-white border border-[#a4c3de]/80 rounded-2xl p-5 sm:p-6 shadow-xs space-y-6">
       {/* Header & Filter Controls */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#bcd7ee]/60">
+      <div
+        className={`relative ${
+          isStrainDropdownOpen || isLesionDropdownOpen ? 'z-40' : 'z-20'
+        } flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#bcd7ee]/60`}
+      >
         <div className="flex items-center gap-2">
           <span className="p-1.5 rounded-lg bg-[#0e3b66]/10 text-[#0e3b66] border border-[#a4c3de]">
             <Dna className="w-5 h-5" />
@@ -213,14 +217,7 @@ export const BackgroundLesionsSection: React.FC<BackgroundLesionsSectionProps> =
             </div>
 
             {isStrainDropdownOpen && (
-              <div className="absolute z-20 top-full mt-1.5 left-0 w-60 bg-white border border-[#bcd7ee] rounded-xl shadow-lg p-2.5 space-y-2">
-                <div className="text-[11px] font-medium text-slate-500 flex items-center justify-between pb-1 border-b border-slate-100">
-                  <span>选择动物种属</span>
-                  <span className="text-[#18446b] font-bold">
-                    {isAllStrainsSelected ? '全部' : `${selectedStrains.length}/${RODENT_STRAINS.length}`}
-                  </span>
-                </div>
-
+              <div className="absolute z-50 top-full mt-1.5 left-0 w-60 bg-white border border-[#bcd7ee] rounded-xl shadow-lg p-2.5 space-y-2">
                 <div className="space-y-1">
                   <div
                     role="button"
@@ -326,13 +323,7 @@ export const BackgroundLesionsSection: React.FC<BackgroundLesionsSectionProps> =
             </div>
 
             {isLesionDropdownOpen && (
-              <div className="absolute z-20 top-full mt-1.5 right-0 w-64 bg-white border border-[#bcd7ee] rounded-xl shadow-lg p-2.5 space-y-2">
-                <div className="text-[11px] font-medium text-slate-500 flex items-center justify-between pb-1 border-b border-slate-100">
-                  <span>多选背景性病变</span>
-                  <span className="text-[#18446b] font-bold">
-                    {isAllLesionsSelected ? '全部' : `${selectedLesions.length}/${BACKGROUND_LESION_OPTIONS.length}`}
-                  </span>
-                </div>
+              <div className="absolute z-50 top-full mt-1.5 right-0 w-64 bg-white border border-[#bcd7ee] rounded-xl shadow-lg p-2.5 space-y-2">
                 <div className="max-h-56 overflow-y-auto space-y-1">
                   <div
                     role="button"
@@ -406,7 +397,7 @@ export const BackgroundLesionsSection: React.FC<BackgroundLesionsSectionProps> =
       </div>
 
       {/* Visual Chart */}
-      <div className="w-full bg-[#f8fafc] border border-[#bcd7ee]/60 p-4 rounded-xl">
+      <div className="relative z-30 w-full bg-[#f8fafc] border border-[#bcd7ee]/60 p-4 rounded-xl">
         <div className="flex items-center justify-between mb-3">
           <h4 className="text-xs font-bold text-[#102a48] flex items-center gap-1.5">
             <TrendingUp className="w-4 h-4 text-[#0e3b66]" />
@@ -433,6 +424,8 @@ export const BackgroundLesionsSection: React.FC<BackgroundLesionsSectionProps> =
                 <YAxis stroke="#64748b" fontSize={11} unit="%" />
                 <Tooltip
                   contentStyle={tooltipStyle}
+                  wrapperStyle={{ zIndex: 9999, pointerEvents: 'none' }}
+                  allowEscapeViewBox={{ x: true, y: true }}
                   formatter={(value: any, name: any, item: any) => {
                     const dataKey = String(item?.dataKey || '');
                     const isMale = dataKey.startsWith('male_');
@@ -477,7 +470,7 @@ export const BackgroundLesionsSection: React.FC<BackgroundLesionsSectionProps> =
       </div>
 
       {/* Detailed Table */}
-      <div className="space-y-2">
+      <div className="relative z-0 space-y-2">
         <div className="py-1 flex items-center justify-between">
           <span className="text-xs font-medium text-black">
             共{filteredData.length}条
