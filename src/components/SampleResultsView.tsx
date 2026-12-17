@@ -14,6 +14,7 @@ import {
   formatLesionDiagnosis,
   formatLesionSeverity,
   formatSampleYearMonth,
+  formatStudyNameDisplay,
   formatSystemOrganDisplay
 } from '../utils/sampleFormatters';
 
@@ -55,6 +56,7 @@ export const SampleResultsView: React.FC<SampleResultsViewProps> = ({
           (s.animalId && s.animalId.toLowerCase().includes(q)) ||
           sysOrgText.toLowerCase().includes(q) ||
           (s.projectName && s.projectName.toLowerCase().includes(q)) ||
+          formatStudyNameDisplay(s).toLowerCase().includes(q) ||
           formulationText.toLowerCase().includes(q) ||
           (s.testArticle && s.testArticle.toLowerCase().includes(q)) ||
           (s.experimentGroup && s.experimentGroup.toLowerCase().includes(q)) ||
@@ -107,29 +109,34 @@ export const SampleResultsView: React.FC<SampleResultsViewProps> = ({
                   研究类型
                 </th>
 
-                {/* 2. 切片编号 */}
+                {/* 2. 试验名称 */}
+                <th className="py-3 px-3 min-w-[90px]">
+                  试验名称
+                </th>
+
+                {/* 3. 切片编号 */}
                 <th className="py-3 px-3 min-w-[190px]">
                   切片编号
                 </th>
 
-                {/* 3. 动物种属/品系 */}
+                {/* 4. 动物种属/品系 */}
                 <th className="py-3 px-3 min-w-[140px]">
                   动物种属/品系
                 </th>
 
-                {/* 4. 系统/脏器类型 */}
+                {/* 5. 系统/脏器类型 */}
                 <th className="py-3 px-3 min-w-[180px]">
                   系统/脏器类型
                 </th>
 
-                {/* 5. 给药制剂 */}
+                {/* 6. 给药制剂 */}
                 <th className="py-3 px-3 min-w-[150px]">
                   给药制剂
                 </th>
 
-                {/* 6. 实验组别 */}
+                {/* 7. 组别 */}
                 <th className="py-3 px-3 min-w-[110px]">
-                  实验组别
+                  组别
                 </th>
 
                 {/* 7. 动物号 */}
@@ -171,6 +178,7 @@ export const SampleResultsView: React.FC<SampleResultsViewProps> = ({
             <tbody className="divide-y divide-slate-200 bg-white">
               {displayedSamples.map((sample) => {
                 const displayCode = sample.sampleCode.replace(/\.[^/.]+$/, '');
+                const studyNameText = formatStudyNameDisplay(sample);
                 const genderText = formatGenderDisplay(sample.gender);
                 const systemOrganText = formatSystemOrganDisplay(sample);
                 const formulationText = formatFormulationDisplay(sample);
@@ -193,12 +201,17 @@ export const SampleResultsView: React.FC<SampleResultsViewProps> = ({
                       </span>
                     </td>
 
-                    {/* 2. 切片编号 */}
+                    {/* 2. 试验名称 */}
+                    <td className="py-3 px-3 whitespace-nowrap font-mono text-xs font-semibold text-slate-800">
+                      {studyNameText}
+                    </td>
+
+                    {/* 3. 切片编号 */}
                     <td className="py-3 px-3 whitespace-nowrap font-mono text-xs font-bold text-[#18446b]">
                       {displayCode}
                     </td>
 
-                    {/* 3. 动物种属/品系 */}
+                    {/* 4. 动物种属/品系 */}
                     <td className="py-3 px-3 whitespace-nowrap">
                       <div className="flex flex-col">
                         <span className="font-bold text-slate-800 text-xs leading-tight">
@@ -210,21 +223,21 @@ export const SampleResultsView: React.FC<SampleResultsViewProps> = ({
                       </div>
                     </td>
 
-                    {/* 4. 系统/脏器类型 (拼接显示，多个脏器用逗号拼接) */}
+                    {/* 5. 系统/脏器类型 (拼接显示，多个脏器用逗号拼接) */}
                     <td className="py-3 px-3 min-w-[180px] max-w-[260px]">
                       <span className="text-xs font-medium text-slate-800 leading-relaxed" title={systemOrganText}>
                         {systemOrganText}
                       </span>
                     </td>
 
-                    {/* 5. 给药制剂 */}
+                    {/* 6. 给药制剂 */}
                     <td className="py-3 px-3 whitespace-nowrap">
                       <span className="font-medium text-slate-800 text-xs">
                         {formulationText}
                       </span>
                     </td>
 
-                    {/* 6. 实验组别 */}
+                    {/* 7. 组别 */}
                     <td className="py-3 px-3 whitespace-nowrap">
                       <span className="font-semibold text-slate-800 text-xs" title={sample.experimentGroup}>
                         {sample.experimentGroup || '高剂量组'}

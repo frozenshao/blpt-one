@@ -21,6 +21,7 @@ import {
   formatLesionDiagnosis,
   formatLesionSeverity,
   formatSampleYearMonth,
+  formatStudyNameDisplay,
   formatSystemOrganDisplay
 } from '../utils/sampleFormatters';
 
@@ -62,6 +63,7 @@ interface RelatedSliceItem {
   species: string;
   strain: string;
   projectName: string;
+  studyName?: string;
   experimentGroup: string;
   formulation?: string;
   testArticle: string;
@@ -320,6 +322,7 @@ export const SampleDetailPage: React.FC<SampleDetailPageProps> = ({
   };
 
   const displayCode = sample.sampleCode.replace(/\.[^/.]+$/, '');
+  const studyNameText = formatStudyNameDisplay(sample);
   const genderText = formatGenderDisplay(sample.gender);
   const systemOrganText = formatSystemOrganDisplay(sample);
   const formulationText = formatFormulationDisplay(sample);
@@ -398,6 +401,7 @@ export const SampleDetailPage: React.FC<SampleDetailPageProps> = ({
         species: (item.species || sample.species) as any,
         strain: item.strain || sample.strain,
         projectName: (item.projectName || sample.projectName) as any,
+        studyName: item.studyName || formatStudyNameDisplay(item),
         experimentGroup: item.experimentGroup || sample.experimentGroup,
         formulation: item.formulation || sample.formulation,
         testArticle: item.testArticle || sample.testArticle,
@@ -435,6 +439,11 @@ export const SampleDetailPage: React.FC<SampleDetailPageProps> = ({
           {/* 研究类型：不用标签样式，直接显示内容 */}
           <span className="text-xs sm:text-sm font-bold text-[#102a48]">
             {sample.projectName || '重复给药毒性试验'}
+          </span>
+
+          {/* 试验名称 */}
+          <span className="text-xs sm:text-sm font-semibold text-slate-700 font-mono">
+            {studyNameText}
           </span>
 
           {/* 切片编号 */}
@@ -630,10 +639,16 @@ export const SampleDetailPage: React.FC<SampleDetailPageProps> = ({
 
           {/* Tab 内容区 */}
           <div className="p-4 sm:p-5 flex-1 overflow-y-auto space-y-3 text-xs max-h-[580px]">
-            {/* 1. 详细信息 Tab：与多维检索表格一致，展示除研究类型和切片编号外的11个字段 */}
+            {/* 1. 详细信息 Tab：与多维检索表格一致，展示除研究类型和切片编号外的字段 */}
             {activeTab === 'details' && (
               <div className="bg-white rounded-lg border border-slate-200 divide-y divide-slate-100 overflow-hidden shadow-2xs">
-                {/* 1) 动物种属/品系 */}
+                {/* 1) 试验名称 */}
+                <div className="flex items-center justify-between p-2.5">
+                  <span className="font-semibold text-slate-500 w-28 shrink-0">试验名称</span>
+                  <span className="font-mono font-semibold text-slate-800 text-right">{studyNameText}</span>
+                </div>
+
+                {/* 2) 动物种属/品系 */}
                 <div className="flex items-center justify-between p-2.5 bg-slate-50/50">
                   <span className="font-semibold text-slate-500 w-28 shrink-0">动物种属/品系</span>
                   <div className="text-right">
@@ -642,7 +657,7 @@ export const SampleDetailPage: React.FC<SampleDetailPageProps> = ({
                   </div>
                 </div>
 
-                {/* 2) 系统/脏器类型 */}
+                {/* 3) 系统/脏器类型 */}
                 <div className="flex items-center justify-between p-2.5">
                   <span className="font-semibold text-slate-500 w-28 shrink-0">系统/脏器类型</span>
                   <span className="font-medium text-slate-800 text-right max-w-[280px] leading-relaxed">
@@ -650,37 +665,37 @@ export const SampleDetailPage: React.FC<SampleDetailPageProps> = ({
                   </span>
                 </div>
 
-                {/* 3) 给药制剂 */}
+                {/* 4) 给药制剂 */}
                 <div className="flex items-center justify-between p-2.5 bg-slate-50/50">
                   <span className="font-semibold text-slate-500 w-28 shrink-0">给药制剂</span>
                   <span className="font-medium text-slate-800 text-right">{formulationText}</span>
                 </div>
 
-                {/* 4) 实验组别 */}
+                {/* 5) 组别 */}
                 <div className="flex items-center justify-between p-2.5">
-                  <span className="font-semibold text-slate-500 w-28 shrink-0">实验组别</span>
+                  <span className="font-semibold text-slate-500 w-28 shrink-0">组别</span>
                   <span className="font-semibold text-slate-800 text-right">{sample.experimentGroup || '高剂量组'}</span>
                 </div>
 
-                {/* 5) 动物号 */}
+                {/* 6) 动物号 */}
                 <div className="flex items-center justify-between p-2.5 bg-slate-50/50">
                   <span className="font-semibold text-slate-500 w-28 shrink-0">动物号</span>
                   <span className="font-mono font-semibold text-slate-800 text-right">{sample.animalId || '-'}</span>
                 </div>
 
-                {/* 6) 性别 */}
+                {/* 7) 性别 */}
                 <div className="flex items-center justify-between p-2.5">
                   <span className="font-semibold text-slate-500 w-28 shrink-0">性别</span>
                   <span className="font-medium text-slate-800 text-right">{genderText}</span>
                 </div>
 
-                {/* 7) 年龄 */}
+                {/* 8) 年龄 */}
                 <div className="flex items-center justify-between p-2.5 bg-slate-50/50">
                   <span className="font-semibold text-slate-500 w-28 shrink-0">年龄</span>
                   <span className="font-mono font-medium text-slate-800 text-right">{ageText}</span>
                 </div>
 
-                {/* 8) 组织状态 */}
+                {/* 9) 组织状态 */}
                 <div className="flex items-center justify-between p-2.5">
                   <span className="font-semibold text-slate-500 w-28 shrink-0">组织状态</span>
                   <span className="text-right">
@@ -698,19 +713,19 @@ export const SampleDetailPage: React.FC<SampleDetailPageProps> = ({
                   </span>
                 </div>
 
-                {/* 9) 病变诊断 */}
+                {/* 10) 病变诊断 */}
                 <div className="flex items-center justify-between p-2.5 bg-slate-50/50">
                   <span className="font-semibold text-slate-500 w-28 shrink-0">病变诊断</span>
                   <span className="font-medium text-slate-800 text-right">{lesionNameText}</span>
                 </div>
 
-                {/* 10) 病变程度 */}
+                {/* 11) 病变程度 */}
                 <div className="flex items-center justify-between p-2.5">
                   <span className="font-semibold text-slate-500 w-28 shrink-0">病变程度</span>
                   <span className="font-medium text-slate-800 text-right">{lesionSeverityText}</span>
                 </div>
 
-                {/* 11) 创建时间 */}
+                {/* 12) 创建时间 */}
                 <div className="flex items-center justify-between p-2.5 bg-slate-50/50">
                   <span className="font-semibold text-slate-500 w-28 shrink-0">创建时间</span>
                   <span className="font-mono text-slate-700 text-right">{createdAtText}</span>

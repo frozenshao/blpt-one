@@ -10,7 +10,6 @@ import {
 } from 'recharts';
 import { 
   FlaskConical, 
-  Layers, 
   ShieldAlert
 } from 'lucide-react';
 import { 
@@ -46,8 +45,13 @@ export const ProjectLesionsSection: React.FC<ProjectLesionsSectionProps> = ({ pr
     }
   }, [availableLesions, selectedLesion]);
 
-  // Extract cohorts for filter
-  const cohortOptions = ['全部', ...Array.from(new Set(rawList.map(item => item.cohort)))];
+  // Extract cohorts for filter: 除全部外按照 a-z 排序
+  const cohortOptions = [
+    '全部',
+    ...Array.from(new Set(rawList.map(item => item.cohort))).sort((a, b) =>
+      a.localeCompare(b, 'zh-CN')
+    )
+  ];
 
   const filteredData = rawList.filter(item => {
     if (selectedLesion && item.lesionName !== selectedLesion) return false;
@@ -147,7 +151,6 @@ export const ProjectLesionsSection: React.FC<ProjectLesionsSectionProps> = ({ pr
           </div>
 
           <div className="flex items-center gap-1.5 bg-[#f0f6fc] border border-[#bcd7ee] px-3 py-1.5 rounded-lg text-xs text-[#102a48]">
-            <Layers className="w-3.5 h-3.5 text-[#18446b]/60" />
             <span className="font-medium text-[#102a48]/70">组别:</span>
             <select
               value={selectedCohort}
@@ -192,7 +195,7 @@ export const ProjectLesionsSection: React.FC<ProjectLesionsSectionProps> = ({ pr
       </div>
 
       {/* Visual Chart: Incidence & Severity Grade Distribution */}
-      <div className="w-full bg-[#f8fafc] border border-[#bcd7ee]/60 p-4 rounded-xl">
+      <div className="relative z-30 w-full bg-[#f8fafc] border border-[#bcd7ee]/60 p-4 rounded-xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
           <h4 className="text-xs font-bold text-[#102a48] flex items-center gap-1.5">
             <ShieldAlert className="w-4 h-4 text-[#0e3b66]" />
@@ -243,6 +246,8 @@ export const ProjectLesionsSection: React.FC<ProjectLesionsSectionProps> = ({ pr
                 <YAxis stroke="#64748b" fontSize={11} unit="%" />
                 <Tooltip 
                   contentStyle={tooltipStyle}
+                  wrapperStyle={{ zIndex: 9999, pointerEvents: 'none' }}
+                  allowEscapeViewBox={{ x: true, y: true }}
                   formatter={(value: any, name: any, item: any) => {
                     const ratio = name === '雄性' ? item.payload.maleRatio : item.payload.femaleRatio;
                     return [`${value}% (${ratio})`, name];
@@ -279,6 +284,8 @@ export const ProjectLesionsSection: React.FC<ProjectLesionsSectionProps> = ({ pr
                 />
                 <Tooltip 
                   contentStyle={tooltipStyle}
+                  wrapperStyle={{ zIndex: 9999, pointerEvents: 'none' }}
+                  allowEscapeViewBox={{ x: true, y: true }}
                   formatter={(value: any, name: any) => {
                     if (Number(value) === 0) return null;
                     return [`${value} 只`, name];
@@ -320,7 +327,7 @@ export const ProjectLesionsSection: React.FC<ProjectLesionsSectionProps> = ({ pr
       </div>
 
       {/* Detailed Lesion Statistics Table - 最多展示8条数据，展示不下时表头固定滚动内容 */}
-      <div className="space-y-2">
+      <div className="relative z-0 space-y-2">
         <div className="py-1 flex items-center justify-between">
           <span className="text-xs font-medium text-black">
             共{filteredData.length}条

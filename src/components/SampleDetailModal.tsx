@@ -538,7 +538,7 @@ export const SampleDetailModal: React.FC<SampleDetailModalProps> = ({
                       <div className="text-slate-800">{sample.structuredDescription.bodyWeight || '未记录'}</div>
                     </div>
                     <div>
-                      <span className="text-slate-500">实验组别：</span>
+                      <span className="text-slate-500">组别：</span>
                       <div className="text-slate-800 font-medium">{sample.structuredDescription.experimentGroup}</div>
                     </div>
                     <div>

@@ -5,6 +5,7 @@ import dotenv from 'dotenv';
 import { GoogleGenAI, Type } from '@google/genai';
 import { INITIAL_PATHOLOGY_SAMPLES } from './src/data/mockPathologyData';
 import { PathologySample, PathologyFilterParams, ClassificationResult, HeatmapPoint } from './src/types/pathology';
+import { formatStudyNameDisplay } from './src/utils/sampleFormatters';
 
 dotenv.config();
 
@@ -50,6 +51,7 @@ app.post('/api/pathology/search', (req, res) => {
         (item.animalId && item.animalId.toLowerCase().includes(q)) ||
         (item.strain && item.strain.toLowerCase().includes(q)) ||
         (item.projectName && item.projectName.toLowerCase().includes(q)) ||
+        formatStudyNameDisplay(item).toLowerCase().includes(q) ||
         (item.experimentGroup && item.experimentGroup.toLowerCase().includes(q)) ||
         (item.testArticle && item.testArticle.toLowerCase().includes(q)) ||
         (item.formulation && item.formulation.toLowerCase().includes(q)) ||
@@ -133,6 +135,13 @@ app.post('/api/pathology/search', (req, res) => {
       );
     } else if (params.projectName && params.projectName !== '全部') {
       filtered = filtered.filter(item => normalizeProject(item.projectName) === normalizeProject(params.projectName));
+    }
+
+    // 试验名称筛选 (E01, E02, E03)
+    if (params.studyNames && params.studyNames.length > 0) {
+      filtered = filtered.filter(item =>
+        params.studyNames!.includes(formatStudyNameDisplay(item))
+      );
     }
 
     // 给药制剂三级筛选 (一级栏目 -> 二级类别 -> 三级选项)

@@ -54,6 +54,9 @@ const ALL_ANIMAL_TYPES = [
   '豚鼠'
 ];
 
+// 试验名称选项
+const ALL_STUDY_NAMES = ['E01', 'E02', 'E03'] as const;
+
 // 性别选项
 const ALL_GENDERS = ['雄性', '雌性'];
 
@@ -101,6 +104,7 @@ export const SearchFilterPanel: React.FC<SearchFilterPanelProps> = ({
   // Collapse states for individual facet cards (matching table column sequence)
   const [openFacets, setOpenFacets] = useState<Record<string, boolean>>({
     project: true,
+    studyName: true,
     animal: true,
     system: true,
     testArticle: true,
@@ -191,6 +195,19 @@ export const SearchFilterPanel: React.FC<SearchFilterPanelProps> = ({
       ...filters,
       projectName: next.length === 1 ? next[0] : undefined,
       projectNames: next.length > 0 ? next : undefined,
+      page: 1
+    });
+  };
+
+  // 1.5 试验名称支持多选 (E01, E02, E03)
+  const handleToggleStudyName = (study: string) => {
+    const current = filters.studyNames || [];
+    const next = current.includes(study)
+      ? current.filter(s => s !== study)
+      : [...current, study];
+    onFilterChange({
+      ...filters,
+      studyNames: next.length > 0 ? next : undefined,
       page: 1
     });
   };
@@ -403,6 +420,59 @@ export const SearchFilterPanel: React.FC<SearchFilterPanelProps> = ({
                       className="w-3.5 h-3.5 rounded border-slate-300 text-[#18446b] focus:ring-[#18446b] cursor-pointer"
                     />
                     <span>{proj}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* 2. 试验名称 (支持多选: E01, E02, E03) */}
+      <div className="border-b border-slate-200">
+        <div 
+          onClick={() => toggleFacet('studyName')}
+          className="bg-[#18446b] text-white px-3 py-2 flex items-center justify-between cursor-pointer hover:bg-[#1f5382] transition-colors"
+        >
+          <div className="flex items-center gap-2 font-bold text-xs">
+            {openFacets.studyName ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+            <span>试验名称</span>
+          </div>
+          <div className="flex items-center gap-1.5 text-sky-200" onClick={(e) => e.stopPropagation()}>
+            {filters.studyNames?.length ? (
+              <button
+                type="button"
+                onClick={() => onFilterChange({ ...filters, studyNames: undefined, page: 1 })}
+                title="清空试验名称筛选"
+                className="hover:text-white"
+              >
+                <RotateCcw className="w-3 h-3" />
+              </button>
+            ) : null}
+          </div>
+        </div>
+
+        {openFacets.studyName && (
+          <div className="p-2 space-y-1 bg-slate-50/50">
+            {ALL_STUDY_NAMES.map((study) => {
+              const isChecked = filters.studyNames?.includes(study) || false;
+
+              return (
+                <div 
+                  key={study}
+                  onClick={() => handleToggleStudyName(study)}
+                  className={`flex items-center justify-between px-2 py-1.5 rounded text-xs cursor-pointer transition-colors ${
+                    isChecked ? 'bg-sky-100 text-[#18446b] font-bold' : 'hover:bg-slate-100 text-slate-700'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      checked={isChecked}
+                      onChange={() => {}}
+                      className="w-3.5 h-3.5 rounded border-slate-300 text-[#18446b] focus:ring-[#18446b] cursor-pointer"
+                    />
+                    <span>{study}</span>
                   </div>
                 </div>
               );

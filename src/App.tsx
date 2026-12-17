@@ -15,6 +15,7 @@ import { PathologySample, PathologyFilterParams, AnimalSpecies } from './types/p
 import { INITIAL_PATHOLOGY_SAMPLES } from './data/mockPathologyData';
 import { User } from './types/user';
 import { getCurrentUser, setCurrentUser as saveSessionUser } from './data/authService';
+import { formatStudyNameDisplay } from './utils/sampleFormatters';
 
 export default function App() {
   // Authentication session state
@@ -98,6 +99,11 @@ export default function App() {
         );
       } else if (currentFilters.projectName && currentFilters.projectName !== '全部') {
         filtered = filtered.filter(s => normalizeProject(s.projectName) === normalizeProject(currentFilters.projectName));
+      }
+      if (currentFilters.studyNames && currentFilters.studyNames.length > 0) {
+        filtered = filtered.filter(s =>
+          currentFilters.studyNames!.includes(formatStudyNameDisplay(s))
+        );
       }
 
       const systemMatches = (sampleSys: string | undefined, filterSys: string) => {
@@ -271,6 +277,8 @@ export default function App() {
           s.organ.toLowerCase().includes(q) || 
           (s.system && s.system.toLowerCase().includes(q)) ||
           (s.systemOrgans && s.systemOrgans.some(so => so.system.toLowerCase().includes(q) || so.organ.toLowerCase().includes(q))) ||
+          (s.projectName && s.projectName.toLowerCase().includes(q)) ||
+          formatStudyNameDisplay(s).toLowerCase().includes(q) ||
           s.testArticle.toLowerCase().includes(q) ||
           (s.formulation && s.formulation.toLowerCase().includes(q)) ||
           (s.experimentGroup && s.experimentGroup.toLowerCase().includes(q)) ||

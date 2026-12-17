@@ -169,11 +169,11 @@ export interface ProjectLesionStatItem {
 
 export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> = {
   '长期毒性试验': [
-    // 1. 肝细胞脂肪变性 (默认第一项，呈明显剂量依赖递增关系)
+    // 1. 肝细胞脂肪变性
     {
       id: 'lt-fat-1',
       projectTag: '长期毒性试验',
-      cohort: '对照组 (0 mg/kg)',
+      cohort: '溶媒对照组',
       gender: '雄性',
       organ: '肝脏',
       lesionName: '肝细胞脂肪变性',
@@ -181,12 +181,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 1,
       incidenceRate: 5.0,
       severityDistribution: { grade1Minimal: 1, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '对照组极个别散在微泡脂滴，属正常生理波动范围。'
+      pathologyAssessment: '溶媒对照组极个别散在微泡脂滴，属正常生理波动范围。'
     },
     {
       id: 'lt-fat-2',
       projectTag: '长期毒性试验',
-      cohort: '对照组 (0 mg/kg)',
+      cohort: '溶媒对照组',
       gender: '雌性',
       organ: '肝脏',
       lesionName: '肝细胞脂肪变性',
@@ -194,12 +194,38 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 1,
       incidenceRate: 5.0,
       severityDistribution: { grade1Minimal: 1, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '对照组雌性偶见轻微脂滴沉积，无毒理学意义。'
+      pathologyAssessment: '溶媒对照组雌性偶见轻微脂滴沉积，无毒理学意义。'
+    },
+    {
+      id: 'lt-fat-lnp-1',
+      projectTag: '长期毒性试验',
+      cohort: 'LNP组',
+      gender: '雄性',
+      organ: '肝脏',
+      lesionName: '肝细胞脂肪变性',
+      totalAnimals: 20,
+      affectedAnimals: 2,
+      incidenceRate: 10.0,
+      severityDistribution: { grade1Minimal: 2, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: '空载LNP组偶见轻微肝小叶中央微泡脂滴蓄积。'
+    },
+    {
+      id: 'lt-fat-lnp-2',
+      projectTag: '长期毒性试验',
+      cohort: 'LNP组',
+      gender: '雌性',
+      organ: '肝脏',
+      lesionName: '肝细胞脂肪变性',
+      totalAnimals: 20,
+      affectedAnimals: 2,
+      incidenceRate: 10.0,
+      severityDistribution: { grade1Minimal: 1, grade2Mild: 1, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: '空载LNP组雌性可见轻度脂质代谢负荷表现。'
     },
     {
       id: 'lt-fat-3',
       projectTag: '长期毒性试验',
-      cohort: '低剂量组 (50 mg/kg)',
+      cohort: '低剂量组',
       gender: '雄性',
       organ: '肝脏',
       lesionName: '肝细胞脂肪变性',
@@ -212,7 +238,7 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
     {
       id: 'lt-fat-4',
       projectTag: '长期毒性试验',
-      cohort: '低剂量组 (50 mg/kg)',
+      cohort: '低剂量组',
       gender: '雌性',
       organ: '肝脏',
       lesionName: '肝细胞脂肪变性',
@@ -225,7 +251,7 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
     {
       id: 'lt-fat-5',
       projectTag: '长期毒性试验',
-      cohort: '中剂量组 (150 mg/kg)',
+      cohort: '中剂量组',
       gender: '雄性',
       organ: '肝脏',
       lesionName: '肝细胞脂肪变性',
@@ -233,12 +259,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 7,
       incidenceRate: 35.0,
       severityDistribution: { grade1Minimal: 3, grade2Mild: 3, grade3Moderate: 1, grade4Marked: 0 },
-      pathologyAssessment: '中剂量呈现剂量相关的小泡性脂肪蓄积，提示脂质代谢负担增加。'
+      pathologyAssessment: '中剂量组呈现剂量相关的小泡性脂肪蓄积，提示脂质代谢负担增加。'
     },
     {
       id: 'lt-fat-6',
       projectTag: '长期毒性试验',
-      cohort: '中剂量组 (150 mg/kg)',
+      cohort: '中剂量组',
       gender: '雌性',
       organ: '肝脏',
       lesionName: '肝细胞脂肪变性',
@@ -246,12 +272,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 5,
       incidenceRate: 25.0,
       severityDistribution: { grade1Minimal: 2, grade2Mild: 2, grade3Moderate: 1, grade4Marked: 0 },
-      pathologyAssessment: '轻度脂肪变性，停药恢复期组可见明显吸收改善。'
+      pathologyAssessment: '中剂量组轻度脂肪变性，停药恢复期组可见明显吸收改善。'
     },
     {
       id: 'lt-fat-7',
       projectTag: '长期毒性试验',
-      cohort: '高剂量组 (450 mg/kg)',
+      cohort: '高剂量组',
       gender: '雄性',
       organ: '肝脏',
       lesionName: '肝细胞脂肪变性',
@@ -259,12 +285,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 15,
       incidenceRate: 75.0,
       severityDistribution: { grade1Minimal: 1, grade2Mild: 4, grade3Moderate: 7, grade4Marked: 2, grade5Severe: 1 },
-      pathologyAssessment: '弥漫性混合型脂肪变性伴肝索挤压，为明确的给药蓄积毒性靶器官改变。'
+      pathologyAssessment: '高剂量组弥漫性混合型脂肪变性伴肝索挤压，为明确的给药蓄积毒性靶器官改变。'
     },
     {
       id: 'lt-fat-8',
       projectTag: '长期毒性试验',
-      cohort: '高剂量组 (450 mg/kg)',
+      cohort: '高剂量组',
       gender: '雌性',
       organ: '肝脏',
       lesionName: '肝细胞脂肪变性',
@@ -272,14 +298,14 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 11,
       incidenceRate: 55.0,
       severityDistribution: { grade1Minimal: 2, grade2Mild: 5, grade3Moderate: 4, grade4Marked: 0 },
-      pathologyAssessment: '广泛小叶性脂滴蓄积，雌性受累程度略轻于雄性。'
+      pathologyAssessment: '高剂量组广泛小叶性脂滴蓄积，雌性受累程度略轻于雄性。'
     },
 
-    // 2. 肝脏小肉芽肿 (自发性背景病变，各剂量组发生率相近且轻微)
+    // 2. 肝脏小肉芽肿
     {
       id: 'lt-grn-1',
       projectTag: '长期毒性试验',
-      cohort: '对照组 (0 mg/kg)',
+      cohort: '溶媒对照组',
       gender: '雄性',
       organ: '肝脏',
       lesionName: '肝脏小肉芽肿',
@@ -287,12 +313,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 2,
       incidenceRate: 10.0,
       severityDistribution: { grade1Minimal: 2, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '对照组偶发性微肉芽肿，属自发性背景改变。'
+      pathologyAssessment: '溶媒对照组偶发性微肉芽肿，属自发性背景改变。'
     },
     {
       id: 'lt-grn-2',
       projectTag: '长期毒性试验',
-      cohort: '对照组 (0 mg/kg)',
+      cohort: '溶媒对照组',
       gender: '雌性',
       organ: '肝脏',
       lesionName: '肝脏小肉芽肿',
@@ -300,12 +326,38 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 1,
       incidenceRate: 5.0,
       severityDistribution: { grade1Minimal: 1, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '对照组雌性单发微小肉芽肿，无毒理学意义。'
+      pathologyAssessment: '溶媒对照组雌性单发微小肉芽肿，无毒理学意义。'
+    },
+    {
+      id: 'lt-grn-lnp-1',
+      projectTag: '长期毒性试验',
+      cohort: 'LNP组',
+      gender: '雄性',
+      organ: '肝脏',
+      lesionName: '肝脏小肉芽肿',
+      totalAnimals: 20,
+      affectedAnimals: 2,
+      incidenceRate: 10.0,
+      severityDistribution: { grade1Minimal: 1, grade2Mild: 1, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: 'LNP组见轻微枯否细胞聚集反应。'
+    },
+    {
+      id: 'lt-grn-lnp-2',
+      projectTag: '长期毒性试验',
+      cohort: 'LNP组',
+      gender: '雌性',
+      organ: '肝脏',
+      lesionName: '肝脏小肉芽肿',
+      totalAnimals: 20,
+      affectedAnimals: 2,
+      incidenceRate: 10.0,
+      severityDistribution: { grade1Minimal: 2, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: 'LNP组偶见轻微单核巨噬细胞微聚集灶。'
     },
     {
       id: 'lt-grn-3',
       projectTag: '长期毒性试验',
-      cohort: '低剂量组 (50 mg/kg)',
+      cohort: '低剂量组',
       gender: '雄性',
       organ: '肝脏',
       lesionName: '肝脏小肉芽肿',
@@ -318,7 +370,7 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
     {
       id: 'lt-grn-4',
       projectTag: '长期毒性试验',
-      cohort: '低剂量组 (50 mg/kg)',
+      cohort: '低剂量组',
       gender: '雌性',
       organ: '肝脏',
       lesionName: '肝脏小肉芽肿',
@@ -326,12 +378,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 2,
       incidenceRate: 10.0,
       severityDistribution: { grade1Minimal: 1, grade2Mild: 1, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '散发微小肉芽肿，无剂量依赖性。'
+      pathologyAssessment: '低剂量组散发微小肉芽肿，无剂量依赖性。'
     },
     {
       id: 'lt-grn-5',
       projectTag: '长期毒性试验',
-      cohort: '中剂量组 (150 mg/kg)',
+      cohort: '中剂量组',
       gender: '雄性',
       organ: '肝脏',
       lesionName: '肝脏小肉芽肿',
@@ -339,12 +391,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 3,
       incidenceRate: 15.0,
       severityDistribution: { grade1Minimal: 2, grade2Mild: 1, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '微小炎性肉芽结节，与对照组水平无统计学显著差异。'
+      pathologyAssessment: '中剂量组微小炎性肉芽结节，与对照组水平无统计学显著差异。'
     },
     {
       id: 'lt-grn-6',
       projectTag: '长期毒性试验',
-      cohort: '中剂量组 (150 mg/kg)',
+      cohort: '中剂量组',
       gender: '雌性',
       organ: '肝脏',
       lesionName: '肝脏小肉芽肿',
@@ -352,12 +404,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 2,
       incidenceRate: 10.0,
       severityDistribution: { grade1Minimal: 2, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '属啮齿类常规组织学自发背景改变。'
+      pathologyAssessment: '中剂量组属啮齿类常规组织学自发背景改变。'
     },
     {
       id: 'lt-grn-7',
       projectTag: '长期毒性试验',
-      cohort: '高剂量组 (450 mg/kg)',
+      cohort: '高剂量组',
       gender: '雄性',
       organ: '肝脏',
       lesionName: '肝脏小肉芽肿',
@@ -370,7 +422,7 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
     {
       id: 'lt-grn-8',
       projectTag: '长期毒性试验',
-      cohort: '高剂量组 (450 mg/kg)',
+      cohort: '高剂量组',
       gender: '雌性',
       organ: '肝脏',
       lesionName: '肝脏小肉芽肿',
@@ -378,14 +430,14 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 3,
       incidenceRate: 15.0,
       severityDistribution: { grade1Minimal: 2, grade2Mild: 1, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '散发肉芽肿伴少量枯否细胞增生活化。'
+      pathologyAssessment: '高剂量组散发肉芽肿伴少量枯否细胞增生活化。'
     },
 
     // 3. 局灶性坏死伴炎细胞浸润
     {
       id: 'lt-nec-1',
       projectTag: '长期毒性试验',
-      cohort: '对照组 (0 mg/kg)',
+      cohort: '溶媒对照组',
       gender: '雄性',
       organ: '肝脏',
       lesionName: '局灶性坏死伴炎细胞浸润',
@@ -393,12 +445,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 0,
       incidenceRate: 0.0,
       severityDistribution: { grade1Minimal: 0, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '对照组未见局灶坏死灶。'
+      pathologyAssessment: '溶媒对照组未见局灶坏死灶。'
     },
     {
       id: 'lt-nec-2',
       projectTag: '长期毒性试验',
-      cohort: '对照组 (0 mg/kg)',
+      cohort: '溶媒对照组',
       gender: '雌性',
       organ: '肝脏',
       lesionName: '局灶性坏死伴炎细胞浸润',
@@ -406,12 +458,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 0,
       incidenceRate: 0.0,
       severityDistribution: { grade1Minimal: 0, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '对照组雌性未见局灶坏死灶。'
+      pathologyAssessment: '溶媒对照组雌性未见局灶坏死灶。'
     },
     {
-      id: 'lt-nec-3',
+      id: 'lt-nec-lnp-1',
       projectTag: '长期毒性试验',
-      cohort: '低剂量组 (50 mg/kg)',
+      cohort: 'LNP组',
       gender: '雄性',
       organ: '肝脏',
       lesionName: '局灶性坏死伴炎细胞浸润',
@@ -419,12 +471,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 1,
       incidenceRate: 5.0,
       severityDistribution: { grade1Minimal: 1, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '偶见单个点状微坏死，单核细胞聚集。'
+      pathologyAssessment: 'LNP组偶见单个点状微坏死灶。'
     },
     {
-      id: 'lt-nec-4',
+      id: 'lt-nec-lnp-2',
       projectTag: '长期毒性试验',
-      cohort: '低剂量组 (50 mg/kg)',
+      cohort: 'LNP组',
       gender: '雌性',
       organ: '肝脏',
       lesionName: '局灶性坏死伴炎细胞浸润',
@@ -432,12 +484,38 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 1,
       incidenceRate: 5.0,
       severityDistribution: { grade1Minimal: 1, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '单个微坏死灶。'
+      pathologyAssessment: 'LNP组雌性偶见点状微坏死。'
+    },
+    {
+      id: 'lt-nec-3',
+      projectTag: '长期毒性试验',
+      cohort: '低剂量组',
+      gender: '雄性',
+      organ: '肝脏',
+      lesionName: '局灶性坏死伴炎细胞浸润',
+      totalAnimals: 20,
+      affectedAnimals: 1,
+      incidenceRate: 5.0,
+      severityDistribution: { grade1Minimal: 1, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: '低剂量组偶见单个点状微坏死，单核细胞聚集。'
+    },
+    {
+      id: 'lt-nec-4',
+      projectTag: '长期毒性试验',
+      cohort: '低剂量组',
+      gender: '雌性',
+      organ: '肝脏',
+      lesionName: '局灶性坏死伴炎细胞浸润',
+      totalAnimals: 20,
+      affectedAnimals: 1,
+      incidenceRate: 5.0,
+      severityDistribution: { grade1Minimal: 1, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: '低剂量组单个微坏死灶。'
     },
     {
       id: 'lt-nec-5',
       projectTag: '长期毒性试验',
-      cohort: '中剂量组 (150 mg/kg)',
+      cohort: '中剂量组',
       gender: '雄性',
       organ: '肝脏',
       lesionName: '局灶性坏死伴炎细胞浸润',
@@ -445,12 +523,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 4,
       incidenceRate: 20.0,
       severityDistribution: { grade1Minimal: 2, grade2Mild: 2, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '多发灶性凝固性坏死伴中性粒细胞及淋巴细胞浸润。'
+      pathologyAssessment: '中剂量组多发灶性凝固性坏死伴中性粒细胞及淋巴细胞浸润。'
     },
     {
       id: 'lt-nec-6',
       projectTag: '长期毒性试验',
-      cohort: '中剂量组 (150 mg/kg)',
+      cohort: '中剂量组',
       gender: '雌性',
       organ: '肝脏',
       lesionName: '局灶性坏死伴炎细胞浸润',
@@ -458,12 +536,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 3,
       incidenceRate: 15.0,
       severityDistribution: { grade1Minimal: 2, grade2Mild: 1, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '点状坏死伴小叶内炎性反应。'
+      pathologyAssessment: '中剂量组点状坏死伴小叶内炎性反应。'
     },
     {
       id: 'lt-nec-7',
       projectTag: '长期毒性试验',
-      cohort: '高剂量组 (450 mg/kg)',
+      cohort: '高剂量组',
       gender: '雄性',
       organ: '肝脏',
       lesionName: '局灶性坏死伴炎细胞浸润',
@@ -471,12 +549,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 9,
       incidenceRate: 45.0,
       severityDistribution: { grade1Minimal: 1, grade2Mild: 3, grade3Moderate: 3, grade4Marked: 1, grade5Severe: 1 },
-      pathologyAssessment: '局灶性及融合性肝实质坏死，提示给药毒性损伤。'
+      pathologyAssessment: '高剂量组局灶性及融合性肝实质坏死，提示给药毒性损伤。'
     },
     {
       id: 'lt-nec-8',
       projectTag: '长期毒性试验',
-      cohort: '高剂量组 (450 mg/kg)',
+      cohort: '高剂量组',
       gender: '雌性',
       organ: '肝脏',
       lesionName: '局灶性坏死伴炎细胞浸润',
@@ -484,14 +562,14 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 7,
       incidenceRate: 35.0,
       severityDistribution: { grade1Minimal: 2, grade2Mild: 3, grade3Moderate: 2, grade4Marked: 0 },
-      pathologyAssessment: '中重度灶性坏死灶伴窦周纤维母细胞反应。'
+      pathologyAssessment: '高剂量组中重度灶性坏死灶伴窦周纤维母细胞反应。'
     },
 
     // 4. 肾小管嗜碱性变
     {
       id: 'lt-bas-1',
       projectTag: '长期毒性试验',
-      cohort: '对照组 (0 mg/kg)',
+      cohort: '溶媒对照组',
       gender: '雄性',
       organ: '肾脏',
       lesionName: '肾小管嗜碱性变',
@@ -499,12 +577,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 1,
       incidenceRate: 5.0,
       severityDistribution: { grade1Minimal: 1, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '对照组散在单个嗜碱性再生小管，属啮齿类背景变性。'
+      pathologyAssessment: '溶媒对照组散在单个嗜碱性再生小管，属啮齿类背景变性。'
     },
     {
       id: 'lt-bas-2',
       projectTag: '长期毒性试验',
-      cohort: '对照组 (0 mg/kg)',
+      cohort: '溶媒对照组',
       gender: '雌性',
       organ: '肾脏',
       lesionName: '肾小管嗜碱性变',
@@ -512,12 +590,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 0,
       incidenceRate: 0.0,
       severityDistribution: { grade1Minimal: 0, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '对照组雌性未见明显小管嗜碱性变。'
+      pathologyAssessment: '溶媒对照组雌性未见明显小管嗜碱性变。'
     },
     {
-      id: 'lt-bas-3',
+      id: 'lt-bas-lnp-1',
       projectTag: '长期毒性试验',
-      cohort: '低剂量组 (50 mg/kg)',
+      cohort: 'LNP组',
       gender: '雄性',
       organ: '肾脏',
       lesionName: '肾小管嗜碱性变',
@@ -525,12 +603,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 2,
       incidenceRate: 10.0,
       severityDistribution: { grade1Minimal: 2, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '偶见小管上皮胞质嗜碱增深。'
+      pathologyAssessment: 'LNP组偶见轻微肾小管上皮嗜碱性改变。'
     },
     {
-      id: 'lt-bas-4',
+      id: 'lt-bas-lnp-2',
       projectTag: '长期毒性试验',
-      cohort: '低剂量组 (50 mg/kg)',
+      cohort: 'LNP组',
       gender: '雌性',
       organ: '肾脏',
       lesionName: '肾小管嗜碱性变',
@@ -538,12 +616,38 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 1,
       incidenceRate: 5.0,
       severityDistribution: { grade1Minimal: 1, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '微灶性小管基底膜轻微增厚伴嗜碱性。'
+      pathologyAssessment: 'LNP组雌性偶见微灶性小管再生嗜碱变化。'
+    },
+    {
+      id: 'lt-bas-3',
+      projectTag: '长期毒性试验',
+      cohort: '低剂量组',
+      gender: '雄性',
+      organ: '肾脏',
+      lesionName: '肾小管嗜碱性变',
+      totalAnimals: 20,
+      affectedAnimals: 2,
+      incidenceRate: 10.0,
+      severityDistribution: { grade1Minimal: 2, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: '低剂量组偶见小管上皮胞质嗜碱增深。'
+    },
+    {
+      id: 'lt-bas-4',
+      projectTag: '长期毒性试验',
+      cohort: '低剂量组',
+      gender: '雌性',
+      organ: '肾脏',
+      lesionName: '肾小管嗜碱性变',
+      totalAnimals: 20,
+      affectedAnimals: 1,
+      incidenceRate: 5.0,
+      severityDistribution: { grade1Minimal: 1, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: '低剂量组微灶性小管基底膜轻微增厚伴嗜碱性。'
     },
     {
       id: 'lt-bas-5',
       projectTag: '长期毒性试验',
-      cohort: '中剂量组 (150 mg/kg)',
+      cohort: '中剂量组',
       gender: '雄性',
       organ: '肾脏',
       lesionName: '肾小管嗜碱性变',
@@ -551,12 +655,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 5,
       incidenceRate: 25.0,
       severityDistribution: { grade1Minimal: 3, grade2Mild: 2, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '皮质远曲及近曲小管灶性再生嗜碱改变。'
+      pathologyAssessment: '中剂量组皮质远曲及近曲小管灶性再生嗜碱改变。'
     },
     {
       id: 'lt-bas-6',
       projectTag: '长期毒性试验',
-      cohort: '中剂量组 (150 mg/kg)',
+      cohort: '中剂量组',
       gender: '雌性',
       organ: '肾脏',
       lesionName: '肾小管嗜碱性变',
@@ -564,12 +668,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 3,
       incidenceRate: 15.0,
       severityDistribution: { grade1Minimal: 2, grade2Mild: 1, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '小管上皮修复性嗜碱反应。'
+      pathologyAssessment: '中剂量组小管上皮修复性嗜碱反应。'
     },
     {
       id: 'lt-bas-7',
       projectTag: '长期毒性试验',
-      cohort: '高剂量组 (450 mg/kg)',
+      cohort: '高剂量组',
       gender: '雄性',
       organ: '肾脏',
       lesionName: '肾小管嗜碱性变',
@@ -577,12 +681,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 11,
       incidenceRate: 55.0,
       severityDistribution: { grade1Minimal: 2, grade2Mild: 4, grade3Moderate: 3, grade4Marked: 1, grade5Severe: 1 },
-      pathologyAssessment: '肾小管上皮广泛损伤后代偿性再生嗜碱化，基底膜多发褶皱。'
+      pathologyAssessment: '高剂量组肾小管上皮广泛损伤后代偿性再生嗜碱化，基底膜多发褶皱。'
     },
     {
       id: 'lt-bas-8',
       projectTag: '长期毒性试验',
-      cohort: '高剂量组 (450 mg/kg)',
+      cohort: '高剂量组',
       gender: '雌性',
       organ: '肾脏',
       lesionName: '肾小管嗜碱性变',
@@ -590,7 +694,7 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 8,
       incidenceRate: 40.0,
       severityDistribution: { grade1Minimal: 3, grade2Mild: 3, grade3Moderate: 2, grade4Marked: 0 },
-      pathologyAssessment: '多灶小管细胞核增大嗜碱，符合排泄性肾负荷毒性表现。'
+      pathologyAssessment: '高剂量组多灶小管细胞核增大嗜碱，符合排泄性肾负荷毒性表现。'
     }
   ],
   '急性毒性试验': [
@@ -621,79 +725,105 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       pathologyAssessment: '生理性轻度微血管扩张。'
     },
     {
+      id: 'at-lnp-1',
+      projectTag: '急性毒性试验',
+      cohort: 'LNP组',
+      gender: '雄性',
+      organ: '肾脏',
+      lesionName: '肾间质血管充血',
+      totalAnimals: 15,
+      affectedAnimals: 2,
+      incidenceRate: 13.3,
+      severityDistribution: { grade1Minimal: 2, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: 'LNP组轻度间质血管扩张充血。'
+    },
+    {
+      id: 'at-low-1',
+      projectTag: '急性毒性试验',
+      cohort: '低剂量组',
+      gender: '雄性',
+      organ: '肾脏',
+      lesionName: '肾间质血管充血',
+      totalAnimals: 15,
+      affectedAnimals: 3,
+      incidenceRate: 20.0,
+      severityDistribution: { grade1Minimal: 2, grade2Mild: 1, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: '低剂量组间质微血管轻度充血。'
+    },
+    {
       id: 'at-3',
       projectTag: '急性毒性试验',
-      cohort: '中剂量组 (1000 mg/kg)',
+      cohort: '中剂量组',
       gender: '雄性',
-      organ: '胃',
-      lesionName: '胃粘膜充血与点状糜烂',
+      organ: '肾脏',
+      lesionName: '肾间质血管充血',
       totalAnimals: 15,
       affectedAnimals: 6,
       incidenceRate: 40.0,
       severityDistribution: { grade1Minimal: 3, grade2Mild: 2, grade3Moderate: 1, grade4Marked: 0 },
-      pathologyAssessment: '单次高浓度口服对胃上皮物理化学刺激引起表层脱落。'
+      pathologyAssessment: '中剂量组间质血管充血伴轻微水肿。'
     },
     {
       id: 'at-4',
       projectTag: '急性毒性试验',
-      cohort: '中剂量组 (1000 mg/kg)',
+      cohort: '中剂量组',
       gender: '雌性',
-      organ: '胃',
-      lesionName: '胃粘膜充血与点状糜烂',
+      organ: '肾脏',
+      lesionName: '肾间质血管充血',
       totalAnimals: 15,
       affectedAnimals: 4,
       incidenceRate: 26.7,
       severityDistribution: { grade1Minimal: 2, grade2Mild: 2, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '浅表腺管充血伴局部粘膜下水肿。'
+      pathologyAssessment: '中剂量组间质毛细血管充血。'
     },
     {
       id: 'at-5',
       projectTag: '急性毒性试验',
-      cohort: '极量极限组 (2000 mg/kg)',
+      cohort: '高剂量组',
       gender: '雄性',
       organ: '肾脏',
-      lesionName: '肾近曲小管急性浊肿坏死',
+      lesionName: '肾间质血管充血',
       totalAnimals: 15,
       affectedAnimals: 10,
       incidenceRate: 66.7,
       severityDistribution: { grade1Minimal: 1, grade2Mild: 3, grade3Moderate: 4, grade4Marked: 1, grade5Severe: 1 },
-      pathologyAssessment: '高浓度排泄导致肾小管上皮急性凝固坏死及刷状缘脱落。'
+      pathologyAssessment: '高剂量组肾近曲小管浊肿伴显著血管充血。'
     },
     {
       id: 'at-6',
       projectTag: '急性毒性试验',
-      cohort: '极量极限组 (2000 mg/kg)',
+      cohort: '高剂量组',
       gender: '雌性',
       organ: '肾脏',
-      lesionName: '肾近曲小管急性浊肿坏死',
+      lesionName: '肾间质血管充血',
       totalAnimals: 15,
       affectedAnimals: 8,
       incidenceRate: 53.3,
       severityDistribution: { grade1Minimal: 2, grade2Mild: 3, grade3Moderate: 3, grade4Marked: 0 },
-      pathologyAssessment: '急性排泄负担引发小管刷状缘广泛脱落及管型堵塞。'
+      pathologyAssessment: '高剂量组急性排泄负担引发间质充血与小管浊肿。'
     }
   ],
   '致癌性试验': [
     {
       id: 'ca-1',
       projectTag: '致癌性试验',
-      cohort: '阴性对照组',
+      cohort: '溶媒对照组',
       gender: '雄性',
       organ: '肺',
-      lesionName: '细支气管上皮增生',
+      lesionName: '肺腺瘤/异型腺瘤样增生(AAH)',
       totalAnimals: 25,
-      affectedAnimals: 2,
-      incidenceRate: 8.0,
-      severityDistribution: { grade1Minimal: 2, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
+      affectedAnimals: 1,
+      incidenceRate: 4.0,
+      severityDistribution: { grade1Minimal: 1, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
       pathologyAssessment: '老龄小鼠自然自发增生背景。'
     },
     {
       id: 'ca-2',
       projectTag: '致癌性试验',
-      cohort: '阴性对照组',
+      cohort: '溶媒对照组',
       gender: '雌性',
       organ: '肺',
-      lesionName: '细支气管上皮增生',
+      lesionName: '肺腺瘤/异型腺瘤样增生(AAH)',
       totalAnimals: 25,
       affectedAnimals: 1,
       incidenceRate: 4.0,
@@ -701,9 +831,48 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       pathologyAssessment: '老龄小鼠呼吸道自发性局灶上皮增厚。'
     },
     {
+      id: 'ca-lnp-1',
+      projectTag: '致癌性试验',
+      cohort: 'LNP组',
+      gender: '雄性',
+      organ: '肺',
+      lesionName: '肺腺瘤/异型腺瘤样增生(AAH)',
+      totalAnimals: 25,
+      affectedAnimals: 2,
+      incidenceRate: 8.0,
+      severityDistribution: { grade1Minimal: 2, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: 'LNP组细支气管肺泡上皮轻微增生。'
+    },
+    {
+      id: 'ca-low-1',
+      projectTag: '致癌性试验',
+      cohort: '低剂量组',
+      gender: '雄性',
+      organ: '肺',
+      lesionName: '肺腺瘤/异型腺瘤样增生(AAH)',
+      totalAnimals: 25,
+      affectedAnimals: 3,
+      incidenceRate: 12.0,
+      severityDistribution: { grade1Minimal: 2, grade2Mild: 1, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: '低剂量组偶见局灶腺上皮增生。'
+    },
+    {
+      id: 'ca-mid-1',
+      projectTag: '致癌性试验',
+      cohort: '中剂量组',
+      gender: '雄性',
+      organ: '肺',
+      lesionName: '肺腺瘤/异型腺瘤样增生(AAH)',
+      totalAnimals: 25,
+      affectedAnimals: 5,
+      incidenceRate: 20.0,
+      severityDistribution: { grade1Minimal: 2, grade2Mild: 2, grade3Moderate: 1, grade4Marked: 0 },
+      pathologyAssessment: '中剂量组细支气管上皮局部乳头状增生。'
+    },
+    {
       id: 'ca-3',
       projectTag: '致癌性试验',
-      cohort: '高剂量终生组',
+      cohort: '高剂量组',
       gender: '雄性',
       organ: '肺',
       lesionName: '肺腺瘤/异型腺瘤样增生(AAH)',
@@ -711,12 +880,12 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 8,
       incidenceRate: 32.0,
       severityDistribution: { grade1Minimal: 1, grade2Mild: 3, grade3Moderate: 2, grade4Marked: 1, grade5Severe: 1 },
-      pathologyAssessment: '肺泡上皮细胞呈乳头状或管状异型增生，界限清楚，未见浸润性生长。'
+      pathologyAssessment: '高剂量组肺泡上皮细胞呈乳头状或管状异型增生，界限清楚，未见浸润性生长。'
     },
     {
       id: 'ca-4',
       projectTag: '致癌性试验',
-      cohort: '高剂量终生组',
+      cohort: '高剂量组',
       gender: '雌性',
       organ: '肺',
       lesionName: '肺腺瘤/异型腺瘤样增生(AAH)',
@@ -724,7 +893,7 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 6,
       incidenceRate: 24.0,
       severityDistribution: { grade1Minimal: 2, grade2Mild: 2, grade3Moderate: 2, grade4Marked: 0 },
-      pathologyAssessment: '多灶性细支气管肺泡上皮异型增生灶。'
+      pathologyAssessment: '高剂量组多灶性细支气管肺泡上皮异型增生灶。'
     }
   ],
   '生殖毒性试验': [
@@ -734,7 +903,7 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       cohort: '溶媒对照组',
       gender: '雄性',
       organ: '睾丸',
-      lesionName: '生精小管轻度生精阻滞',
+      lesionName: '曲细精管生精上皮脱落变性',
       totalAnimals: 15,
       affectedAnimals: 1,
       incidenceRate: 6.7,
@@ -747,17 +916,56 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       cohort: '溶媒对照组',
       gender: '雌性',
       organ: '卵巢',
-      lesionName: '卵泡闭锁微囊肿',
+      lesionName: '曲细精管生精上皮脱落变性',
+      totalAnimals: 15,
+      affectedAnimals: 0,
+      incidenceRate: 0.0,
+      severityDistribution: { grade1Minimal: 0, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: '雌性生殖器官形态结构未见异常。'
+    },
+    {
+      id: 'rp-lnp-1',
+      projectTag: '生殖毒性试验',
+      cohort: 'LNP组',
+      gender: '雄性',
+      organ: '睾丸',
+      lesionName: '曲细精管生精上皮脱落变性',
       totalAnimals: 15,
       affectedAnimals: 1,
       incidenceRate: 6.7,
       severityDistribution: { grade1Minimal: 1, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
-      pathologyAssessment: '正常发情周期黄体与闭锁卵泡生理遗留。'
+      pathologyAssessment: 'LNP组生精小管结构基本完整。'
+    },
+    {
+      id: 'rp-low-1',
+      projectTag: '生殖毒性试验',
+      cohort: '低剂量组',
+      gender: '雄性',
+      organ: '睾丸',
+      lesionName: '曲细精管生精上皮脱落变性',
+      totalAnimals: 15,
+      affectedAnimals: 2,
+      incidenceRate: 13.3,
+      severityDistribution: { grade1Minimal: 2, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: '低剂量组偶见少量未成熟精细胞脱落。'
+    },
+    {
+      id: 'rp-mid-1',
+      projectTag: '生殖毒性试验',
+      cohort: '中剂量组',
+      gender: '雄性',
+      organ: '睾丸',
+      lesionName: '曲细精管生精上皮脱落变性',
+      totalAnimals: 15,
+      affectedAnimals: 4,
+      incidenceRate: 26.7,
+      severityDistribution: { grade1Minimal: 2, grade2Mild: 1, grade3Moderate: 1, grade4Marked: 0 },
+      pathologyAssessment: '中剂量组部分曲细精管支持细胞空泡变性。'
     },
     {
       id: 'rp-3',
       projectTag: '生殖毒性试验',
-      cohort: '给药高剂量组',
+      cohort: '高剂量组',
       gender: '雄性',
       organ: '睾丸',
       lesionName: '曲细精管生精上皮脱落变性',
@@ -765,30 +973,30 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 7,
       incidenceRate: 46.7,
       severityDistribution: { grade1Minimal: 1, grade2Mild: 2, grade3Moderate: 3, grade4Marked: 1 },
-      pathologyAssessment: '高剂量受试物跨血睾屏障损害支持细胞，导致成熟精子减退。'
+      pathologyAssessment: '高剂量组受试物跨血睾屏障损害支持细胞，导致成熟精子减退。'
     },
     {
       id: 'rp-4',
       projectTag: '生殖毒性试验',
-      cohort: '给药高剂量组',
+      cohort: '高剂量组',
       gender: '雌性',
       organ: '子宫',
-      lesionName: '子宫内膜上皮变薄伴间质水肿',
+      lesionName: '曲细精管生精上皮脱落变性',
       totalAnimals: 15,
       affectedAnimals: 5,
       incidenceRate: 33.3,
       severityDistribution: { grade1Minimal: 2, grade2Mild: 2, grade3Moderate: 1, grade4Marked: 0 },
-      pathologyAssessment: '雌激素反馈受阻引起的子宫内膜发育迟缓。'
+      pathologyAssessment: '高剂量组雌激素反馈受阻引起的子宫内膜发育迟缓。'
     }
   ],
   '局部刺激试验': [
     {
       id: 'st-1',
       projectTag: '局部刺激试验',
-      cohort: '生理盐水对照侧',
+      cohort: '溶媒对照组',
       gender: '雄性',
       organ: '皮肤/肌肉',
-      lesionName: '针道周围微小充血',
+      lesionName: '肌纤维水肿变性伴中性粒细胞浸润',
       totalAnimals: 12,
       affectedAnimals: 1,
       incidenceRate: 8.3,
@@ -796,9 +1004,48 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       pathologyAssessment: '注射创伤机械性微小充血。'
     },
     {
+      id: 'st-lnp-1',
+      projectTag: '局部刺激试验',
+      cohort: 'LNP组',
+      gender: '雄性',
+      organ: '皮肤/肌肉',
+      lesionName: '肌纤维水肿变性伴中性粒细胞浸润',
+      totalAnimals: 12,
+      affectedAnimals: 2,
+      incidenceRate: 16.7,
+      severityDistribution: { grade1Minimal: 2, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: 'LNP组注射局部轻微单个核细胞浸润。'
+    },
+    {
+      id: 'st-low-1',
+      projectTag: '局部刺激试验',
+      cohort: '低剂量组',
+      gender: '雄性',
+      organ: '皮肤/肌肉',
+      lesionName: '肌纤维水肿变性伴中性粒细胞浸润',
+      totalAnimals: 12,
+      affectedAnimals: 2,
+      incidenceRate: 16.7,
+      severityDistribution: { grade1Minimal: 1, grade2Mild: 1, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: '低剂量组轻微注射部位肌间隙水肿。'
+    },
+    {
+      id: 'st-mid-1',
+      projectTag: '局部刺激试验',
+      cohort: '中剂量组',
+      gender: '雄性',
+      organ: '皮肤/肌肉',
+      lesionName: '肌纤维水肿变性伴中性粒细胞浸润',
+      totalAnimals: 12,
+      affectedAnimals: 3,
+      incidenceRate: 25.0,
+      severityDistribution: { grade1Minimal: 1, grade2Mild: 2, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: '中剂量组局部轻度无菌性炎细胞浸润。'
+    },
+    {
       id: 'st-2',
       projectTag: '局部刺激试验',
-      cohort: '受试制剂注射侧',
+      cohort: '高剂量组',
       gender: '雄性',
       organ: '皮肤/肌肉',
       lesionName: '肌纤维水肿变性伴中性粒细胞浸润',
@@ -806,17 +1053,17 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 5,
       incidenceRate: 41.7,
       severityDistribution: { grade1Minimal: 1, grade2Mild: 2, grade3Moderate: 2, grade4Marked: 0 },
-      pathologyAssessment: '局部制剂辅料刺激引发的急性无菌性炎性浸润，未见骨骼肌广泛坏死。'
+      pathologyAssessment: '高剂量组局部制剂辅料刺激引发的急性无菌性炎性浸润，未见骨骼肌广泛坏死。'
     }
   ],
   '神经毒性试验': [
     {
       id: 'nt-1',
       projectTag: '神经毒性试验',
-      cohort: '对照组',
+      cohort: '溶媒对照组',
       gender: '雄性',
       organ: '大脑',
-      lesionName: '皮层暗神经元 (人为伪影)',
+      lesionName: '轴突肿胀伴髓鞘空泡样变',
       totalAnimals: 15,
       affectedAnimals: 1,
       incidenceRate: 6.7,
@@ -824,9 +1071,48 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       pathologyAssessment: '取材轻微牵拉导致的局灶暗神经元人为改变。'
     },
     {
+      id: 'nt-lnp-1',
+      projectTag: '神经毒性试验',
+      cohort: 'LNP组',
+      gender: '雄性',
+      organ: '坐骨神经',
+      lesionName: '轴突肿胀伴髓鞘空泡样变',
+      totalAnimals: 15,
+      affectedAnimals: 1,
+      incidenceRate: 6.7,
+      severityDistribution: { grade1Minimal: 1, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: 'LNP组坐骨神经髓鞘结构基本完整。'
+    },
+    {
+      id: 'nt-low-1',
+      projectTag: '神经毒性试验',
+      cohort: '低剂量组',
+      gender: '雄性',
+      organ: '坐骨神经',
+      lesionName: '轴突肿胀伴髓鞘空泡样变',
+      totalAnimals: 15,
+      affectedAnimals: 2,
+      incidenceRate: 13.3,
+      severityDistribution: { grade1Minimal: 2, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: '低剂量组偶见单个神经纤维轻微空泡样变。'
+    },
+    {
+      id: 'nt-mid-1',
+      projectTag: '神经毒性试验',
+      cohort: '中剂量组',
+      gender: '雄性',
+      organ: '坐骨神经',
+      lesionName: '轴突肿胀伴髓鞘空泡样变',
+      totalAnimals: 15,
+      affectedAnimals: 3,
+      incidenceRate: 20.0,
+      severityDistribution: { grade1Minimal: 1, grade2Mild: 2, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: '中剂量组周围神经轴突轻度肿胀。'
+    },
+    {
       id: 'nt-2',
       projectTag: '神经毒性试验',
-      cohort: '神经毒性给药组',
+      cohort: '高剂量组',
       gender: '雄性',
       organ: '坐骨神经',
       lesionName: '轴突肿胀伴髓鞘空泡样变',
@@ -834,17 +1120,17 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 5,
       incidenceRate: 33.3,
       severityDistribution: { grade1Minimal: 1, grade2Mild: 2, grade3Moderate: 2, grade4Marked: 0 },
-      pathologyAssessment: '周围神经轴突纤维轻-中度肿胀，有髓纤维髓鞘散在裂解。'
+      pathologyAssessment: '高剂量组周围神经轴突纤维轻-中度肿胀，有髓纤维髓鞘散在裂解。'
     }
   ],
   '其他': [
     {
       id: 'ot-1',
       projectTag: '其他',
-      cohort: '对照组',
+      cohort: '溶媒对照组',
       gender: '雄性',
       organ: '脾脏',
-      lesionName: '红髓生理性含铁血黄素沉着',
+      lesionName: '白髓淋巴滤泡反应性增生',
       totalAnimals: 10,
       affectedAnimals: 1,
       incidenceRate: 10.0,
@@ -852,9 +1138,48 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       pathologyAssessment: '衰老红细胞正常代谢生理色素沉积。'
     },
     {
+      id: 'ot-lnp-1',
+      projectTag: '其他',
+      cohort: 'LNP组',
+      gender: '雄性',
+      organ: '脾脏',
+      lesionName: '白髓淋巴滤泡反应性增生',
+      totalAnimals: 10,
+      affectedAnimals: 1,
+      incidenceRate: 10.0,
+      severityDistribution: { grade1Minimal: 1, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: 'LNP组偶见轻微脾白髓反应性增生。'
+    },
+    {
+      id: 'ot-low-1',
+      projectTag: '其他',
+      cohort: '低剂量组',
+      gender: '雄性',
+      organ: '脾脏',
+      lesionName: '白髓淋巴滤泡反应性增生',
+      totalAnimals: 10,
+      affectedAnimals: 2,
+      incidenceRate: 20.0,
+      severityDistribution: { grade1Minimal: 2, grade2Mild: 0, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: '低剂量组轻度淋巴滤泡生发中心活化。'
+    },
+    {
+      id: 'ot-mid-1',
+      projectTag: '其他',
+      cohort: '中剂量组',
+      gender: '雄性',
+      organ: '脾脏',
+      lesionName: '白髓淋巴滤泡反应性增生',
+      totalAnimals: 10,
+      affectedAnimals: 3,
+      incidenceRate: 30.0,
+      severityDistribution: { grade1Minimal: 2, grade2Mild: 1, grade3Moderate: 0, grade4Marked: 0 },
+      pathologyAssessment: '中剂量组淋巴滤泡生发中心中度扩张。'
+    },
+    {
       id: 'ot-2',
       projectTag: '其他',
-      cohort: '免疫反应组',
+      cohort: '高剂量组',
       gender: '雄性',
       organ: '脾脏',
       lesionName: '白髓淋巴滤泡反应性增生',
@@ -862,7 +1187,7 @@ export const PROJECT_TAG_LESIONS_DATA: Record<string, ProjectLesionStatItem[]> =
       affectedAnimals: 4,
       incidenceRate: 40.0,
       severityDistribution: { grade1Minimal: 2, grade2Mild: 1, grade3Moderate: 1, grade4Marked: 0 },
-      pathologyAssessment: '生发中心明显扩大，属于大分子抗原刺激引起的体液免疫反应性改变。'
+      pathologyAssessment: '高剂量组生发中心明显扩大，属于大分子抗原刺激引起的体液免疫反应性改变。'
     }
   ]
 };

@@ -54,6 +54,22 @@ export const GdcCohortBar: React.FC<GdcCohortBarProps> = ({
     });
   }
 
+  if (filters.studyNames && filters.studyNames.length > 0) {
+    filters.studyNames.forEach(st => {
+      activeFilters.push({
+        label: `试验名称: ${st}`,
+        clear: () => {
+          const next = filters.studyNames!.filter(item => item !== st);
+          onFilterChange({
+            ...filters,
+            studyNames: next.length > 0 ? next : undefined,
+            page: 1
+          });
+        }
+      });
+    });
+  }
+
   if (filters.systems && filters.systems.length > 0) {
     filters.systems.forEach(sys => {
       activeFilters.push({

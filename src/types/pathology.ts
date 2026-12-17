@@ -230,13 +230,14 @@ export interface PathologySample {
   sampleCode: string; // e.g. PAT-2026-LV-008
   animalId: string; // 动物编号，支持同一动物多张切片关联 (如 ANIMAL-2026-M01)
   strain: string; // 品系 (如 C57BL/6J, BALB/c, Sprague-Dawley, Wistar, 恒河猴等)
-  experimentGroup: string; // 实验组别 (如 溶媒对照组、LNP组、低剂量组、高剂量组)
+  experimentGroup: string; // 组别 (如 溶媒对照组、LNP组、低剂量组、中剂量组、高剂量组)
   testArticle: string; // 受试物名称
   formulation?: string; // 给药制剂展示名称 (如 溶媒、空包LNP、基因治疗产品，mRNA-LNP)
   formulationCategory?: string; // 给药制剂一级栏目: 受试物 | 溶媒 | 佐剂
   testArticleCategory?: TestArticleCategory; // 药品 | 医疗器械 | 化妆品 | 溶媒 | 空包LNP
   testArticleSubCategory?: TestArticleSubCategory; // 抗体 | 细胞治疗产品 等
   projectName?: string; // 研究类型: 重复给药毒性试验 | 急性毒性试验 | 致癌性试验 等
+  studyName?: string; // 试验名称: E01 | E02 | E03
   pathologyDiagnosis: string; // 病理诊断
   system?: OrganSystem | string; // 消化系统、心血管系统等
   organ: string; // 具体脏器/腺体，如 肝、肾、甲状腺
@@ -269,6 +270,7 @@ export interface PathologyFilterParams {
   keyword?: string;
   projectName?: string; // 研究类型单选
   projectNames?: string[]; // 多选研究类型
+  studyNames?: string[]; // 多选试验名称: E01, E02, E03
   systems?: string[]; // 系统类型筛选 (12大系统)
   organs?: string[]; // 对应具体器官/组织
   formulationCategories?: string[]; // 给药制剂一级栏目: 受试物 | 溶媒 | 佐剂

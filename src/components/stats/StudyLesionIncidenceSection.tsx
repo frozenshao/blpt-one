@@ -41,6 +41,10 @@ const getGroupColor = (group: string, index: number) => {
   return GROUP_COLOR_MAP[group] || FALLBACK_COLORS[index % FALLBACK_COLORS.length];
 };
 
+const sortGroupsAZ = (groups: string[]) => {
+  return Array.from(new Set(groups)).sort((a, b) => a.localeCompare(b, 'zh-CN'));
+};
+
 const PRIORITY_EXPERIMENT_GROUPS = ['低剂量组', '中剂量组', '高剂量组'];
 
 const sortExperimentGroups = (groups: string[]) => {
@@ -72,9 +76,9 @@ interface GroupChartSummary {
 export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionProps> = ({
   timeRange = 'all'
 }) => {
-  // 排序：低剂量组、中剂量组、高剂量组、其他实际的全部组别去重a-z显示
+  // 组别下拉框：除全部外按照 a-z 排序
   const allExperimentGroups = useMemo(() => {
-    return sortExperimentGroups(
+    return sortGroupsAZ(
       STUDY_LESION_INCIDENCE_DATA.map(item => item.experimentGroup)
     );
   }, []);
@@ -83,7 +87,7 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
   const [isStudyDropdownOpen, setIsStudyDropdownOpen] = useState<boolean>(false);
 
   const [selectedGroups, setSelectedGroups] = useState<string[]>(() => {
-    return sortExperimentGroups(
+    return sortGroupsAZ(
       STUDY_LESION_INCIDENCE_DATA.map(item => item.experimentGroup)
     );
   });
@@ -488,7 +492,7 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
             )}
           </div>
 
-          {/* 筛选条件2：实验组别 (全部、实际的全部组别去重a-z显示，默认选中全部、支持多选) */}
+          {/* 筛选条件2：组别 (全部、除全部外按照a-z排序，默认选中全部、支持多选) */}
           <div className="relative" ref={groupDropdownRef}>
             <div
               role="button"
@@ -499,7 +503,7 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
               }}
               className="flex items-center gap-1.5 bg-[#f0f6fc] border border-[#bcd7ee] px-3 py-1.5 rounded-lg text-xs text-[#102a48] cursor-pointer hover:border-[#a4c3de] transition-colors"
             >
-              <span className="font-medium text-[#102a48]/70">实验组别:</span>
+              <span className="font-medium text-[#102a48]/70">组别:</span>
               <span className="font-semibold text-[#18446b] bg-white px-2 py-0.5 rounded border border-[#bcd7ee]">
                 {groupBadgeText}
               </span>
@@ -579,7 +583,7 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
             )}
           </div>
 
-          {/* 筛选条件3：病变 */}
+          {/* 筛选条件3：病变诊断 */}
           <div className="relative" ref={lesionDropdownRef}>
             <div
               role="button"
@@ -590,7 +594,7 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
               }}
               className="flex items-center gap-1.5 bg-[#f0f6fc] border border-[#bcd7ee] px-3 py-1.5 rounded-lg text-xs text-[#102a48] cursor-pointer hover:border-[#a4c3de] transition-colors"
             >
-              <span className="font-medium text-[#102a48]/70">病变:</span>
+              <span className="font-medium text-[#102a48]/70">病变诊断:</span>
               <span className="font-semibold text-[#18446b] bg-white px-2 py-0.5 rounded border border-[#bcd7ee]">
                 {lesionBadgeText}
               </span>
@@ -682,7 +686,7 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
 
         {chartData.length === 0 ? (
           <div className="h-64 flex items-center justify-center text-xs text-slate-400">
-            请至少选择一个试验名称、一个实验组别和一项病变
+            请至少选择一个试验名称、一个组别和一项病变诊断
           </div>
         ) : (
           <div className="h-64">
@@ -726,7 +730,7 @@ export const StudyLesionIncidenceSection: React.FC<StudyLesionIncidenceSectionPr
             <thead className="bg-[#f0f6fc] text-[#102a48] font-bold border-b border-[#bcd7ee] sticky top-0 z-10 shadow-2xs">
               <tr>
                 <th className="py-2.5 px-3 font-bold text-[#102a48] whitespace-nowrap">试验名称</th>
-                <th className="py-2.5 px-3 font-bold text-[#102a48] whitespace-nowrap">实验组别</th>
+                <th className="py-2.5 px-3 font-bold text-[#102a48] whitespace-nowrap">组别</th>
                 <th className="py-2.5 px-3 font-bold text-[#102a48] whitespace-nowrap">病变率</th>
                 {selectedLesions.map(lesion => (
                   <th key={lesion} className="py-2.5 px-3 font-bold text-[#102a48] whitespace-nowrap">

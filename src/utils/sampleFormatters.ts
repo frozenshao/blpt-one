@@ -1,5 +1,20 @@
 import { PathologySample } from '../types/pathology';
 
+export const ALLOWED_STUDY_NAMES = ['E01', 'E02', 'E03'] as const;
+
+export function formatStudyNameDisplay(
+  sample: Pick<PathologySample, 'studyName' | 'sampleCode'>
+): string {
+  if (sample.studyName && (ALLOWED_STUDY_NAMES as readonly string[]).includes(sample.studyName)) {
+    return sample.studyName;
+  }
+  const prefix = sample.sampleCode?.split('_')[0];
+  if (prefix && (ALLOWED_STUDY_NAMES as readonly string[]).includes(prefix)) {
+    return prefix;
+  }
+  return 'E03';
+}
+
 export const ALLOWED_FORMULATIONS = [
   '溶媒',
   '空包LNP',
